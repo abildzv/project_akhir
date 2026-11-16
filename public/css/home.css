@@ -3317,3 +3317,502 @@ body {
 @media (max-width: 520px) {
     .footer::after { height: 36px; }
 }
+
+/* =====================================================
+   JURUSAN — kartu geser ke samping (menggantikan Alur PKL)
+===================================================== */
+
+.major-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.major-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #c7dbff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.major-hint i {
+    font-size: 16px;
+    color: #7dd3fc;
+}
+
+.major-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.major-nav {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 13px;
+    color: #fff;
+    background: rgba(255, 255, 255, .12);
+    font-size: 20px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: transform .25s, background .25s, opacity .25s;
+}
+
+.major-nav:hover:not(:disabled) {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, .25);
+}
+
+.major-nav:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+/* track yang bisa digeser */
+.major-track {
+    display: flex;
+    gap: 18px;
+    padding: 6px 4px 22px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    cursor: grab;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, .45) transparent;
+}
+
+.major-track.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    user-select: none;
+}
+
+.major-track.is-dragging a {
+    pointer-events: none;
+}
+
+.major-track:focus-visible {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 4px;
+    border-radius: 12px;
+}
+
+.major-track::-webkit-scrollbar {
+    height: 7px;
+}
+
+.major-track::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.major-track::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, .4);
+    border-radius: 10px;
+}
+
+/* kartu jurusan */
+.major-card {
+    position: relative;
+    flex: 0 0 310px;
+    scroll-snap-align: start;
+    padding: 26px 24px 24px;
+    border: 1px solid #dce8f8;
+    border-radius: 21px;
+    background: #fff;
+    box-shadow: 0 14px 30px rgba(10, 25, 70, .18);
+    transition: transform .3s, box-shadow .3s;
+}
+
+.major-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 38px rgba(10, 25, 70, .28);
+}
+
+.major-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.major-number {
+    color: #c6d9f3;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.major-icon {
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    color: #2563eb;
+    background: #eff6ff;
+    font-size: 24px;
+}
+
+.major-card h3 {
+    margin: 0 0 10px;
+    color: var(--navy);
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+.major-card p {
+    min-height: 62px;
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.major-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.major-tags span {
+    padding: 5px 10px;
+    border-radius: 20px;
+    color: #2563eb;
+    background: #eff6ff;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* responsif */
+@media (max-width: 760px) {
+    .major-card { flex-basis: 280px; }
+}
+
+@media (max-width: 520px) {
+    .major-controls { margin-bottom: 12px; }
+    .major-card { flex-basis: 82%; padding: 22px 20px; }
+    .major-card p { min-height: 0; }
+    .major-nav { width: 38px; height: 38px; }
+}
+
+html { background: #172554; }
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #172554;
+    background-repeat: repeat-y, no-repeat;
+    background-attachment: scroll;
+}
+
+body > main { flex: 1; }
+
+
+/* =====================================================
+   HALAMAN DAFTAR PERUSAHAAN (/perusahaan/jurusan/{id})
+   - Tabel FULL lebar (samping ke samping)
+   - Halaman TIDAK ikut scroll; hanya isi tabel (baris-baris)
+     yang scroll, header tabel tetap menempel di atas.
+   - Dibatasi dengan :has(.company-page) supaya halaman
+     lain (beranda dll.) tidak terpengaruh.
+===================================================== */
+
+/* 1. Kunci tinggi halaman = tinggi layar, jangan scroll di level halaman */
+body:has(.company-page) {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+body:has(.company-page) > main {
+    flex: 1;
+    min-height: 0;                 /* wajib supaya anak flex boleh menyusut */
+    display: flex;
+    flex-direction: column;
+}
+
+/* footer disembunyikan di halaman ini agar tabel dapat ruang maksimal.
+   Hapus baris ini kalau mau footer tetap tampil. */
+body:has(.company-page) .footer { display: none; }
+
+/* 2. Kontainer halaman: selebar layar & mengisi sisa tinggi */
+.company-page {
+    flex: 1;
+    min-height: 0;
+    width: calc(100% - 64px);      /* tepi kiri-kanan 32px */
+    max-width: none;               /* lepas batas 1170px */
+    display: flex;
+    flex-direction: column;
+    padding-top: 24px;
+    padding-bottom: 24px;
+}
+
+/* bagian atas (kembali, judul, cari) ukurannya tetap, tidak menyusut */
+.company-back,
+.company-header,
+.company-toolbar { flex-shrink: 0; }
+
+.company-back {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 12px;
+    color: #fff !important;
+    background: rgba(255, 255, 255, .12);
+    font-size: 12px;
+    font-weight: 700;
+    backdrop-filter: blur(8px);
+}
+
+.company-back:hover {
+    background: rgba(255, 255, 255, .22);
+    transform: translateX(-3px);
+}
+
+/* 3. Header: judul terang, ikon besar */
+.company-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.company-header-icon {
+    width: 84px;
+    height: 84px;
+    flex: 0 0 84px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 24px;
+    color: #fff !important;
+    background: rgba(255, 255, 255, .14);
+    font-size: 40px;
+}
+
+.company-header h1 {
+    margin: 12px 0 10px;
+    color: #fff !important;
+    font-size: clamp(28px, 3.6vw, 42px);
+    line-height: 1.2;
+    letter-spacing: -1.2px;
+}
+
+.company-header p {
+    margin: 0;
+    color: #c7dbff !important;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* 4. Kotak cari */
+.company-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.company-search {
+    position: relative;
+    flex: 1 1 320px;
+    max-width: 440px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 50px;
+    padding: 0 18px;
+    border: 1px solid rgba(255, 255, 255, .4);
+    border-radius: 14px;
+    color: #c7dbff;
+    background: rgba(255, 255, 255, .14);
+    font-size: 18px;
+    backdrop-filter: blur(8px);
+}
+
+.company-search:focus-within {
+    border-color: #7dd3fc;
+    box-shadow: 0 0 0 4px rgba(125, 211, 252, .2);
+}
+
+.company-search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    color: #fff;
+    background: transparent;
+    font: inherit;
+    font-size: 13px;
+}
+
+.company-search input::placeholder { color: #a9c3ee; }
+
+.company-count {
+    padding: 10px 16px;
+    border-radius: 12px;
+    color: #c7dbff;
+    background: rgba(255, 255, 255, .1);
+    font-size: 12px;
+}
+
+.company-count strong { color: #fff; font-size: 14px; }
+
+/* 5. Tabel: area scroll sendiri, header menempel (sticky) */
+.company-table-wrap {
+    flex: 1;                       /* isi seluruh sisa tinggi layar */
+    min-height: 0;                 /* wajib agar overflow bekerja di dalam flex */
+    width: 100%;
+    overflow: auto;                /* scroll HANYA di sini (atas-bawah & kiri-kanan) */
+    overscroll-behavior: contain;  /* scroll tabel tidak "bocor" ke halaman */
+    border: 1px solid #dce8f8;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 18px 40px rgba(5, 15, 50, .35);
+    scrollbar-width: thin;
+    scrollbar-color: #9bb8e8 transparent;
+}
+
+.company-table-wrap::-webkit-scrollbar { width: 9px; height: 9px; }
+.company-table-wrap::-webkit-scrollbar-track { background: transparent; }
+.company-table-wrap::-webkit-scrollbar-thumb {
+    background: #9bb8e8;
+    border-radius: 10px;
+}
+
+.company-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.company-table thead th {
+    position: sticky;              /* header tetap di atas saat baris di-scroll */
+    top: 0;
+    z-index: 2;
+    padding: 16px 20px;
+    color: #fff !important;
+    /* gradasi dibuat 1 garis utuh di semua kolom (tidak putus per kolom) */
+    background: linear-gradient(110deg, #1d4ed8, #0891b2);
+    background-attachment: fixed;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.company-table thead th.col-no { text-align: center; }
+
+.company-table tbody td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #edf2f9;
+    line-height: 1.65;
+    vertical-align: top;
+}
+
+.company-table tbody tr:nth-child(even) { background: #f7faff; }
+.company-table tbody tr:hover { background: #eaf3ff; }
+.company-table tbody tr:last-child td { border-bottom: 0; }
+
+.company-table .col-no {
+    width: 70px;
+    color: #2563eb;
+    font-weight: 800;
+    text-align: center;
+}
+
+.company-table .col-tempat {
+    width: 34%;
+    color: #172554;
+    font-weight: 700;
+}
+
+.company-table .col-alamat { color: #64748b; }
+
+/* 6. Keadaan kosong */
+.company-empty {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 60px 20px;
+    color: #c7dbff;
+    text-align: center;
+    font-size: 13px;
+}
+
+.company-empty i { font-size: 46px; color: #7dd3fc; }
+.company-empty strong { color: #fff; font-size: 16px; }
+
+@media (max-width: 760px) {
+    .company-page { width: calc(100% - 32px); padding-top: 16px; padding-bottom: 16px; }
+    .company-header { flex-direction: row; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .company-header-icon { width: 56px; height: 56px; flex-basis: 56px; font-size: 26px; border-radius: 16px; }
+    .company-header h1 { margin: 6px 0; font-size: 22px; }
+    .company-header p { display: none; }
+    .company-search { max-width: none; flex-basis: 100%; }
+}
+
+
+/* =====================================================
+   FIX HALAMAN PERUSAHAAN
+   1) Elemen [hidden] harus benar-benar hilang
+      (display:grid/flex pada class membuat atribut hidden diabaikan)
+   2) Bagian atas dipadatkan supaya tabel dapat ruang lebih
+===================================================== */
+
+.company-page [hidden],
+.company-page .is-hidden,
+.company-page .hidden {
+    display: none !important;
+}
+
+.company-empty[hidden] { display: none !important; }
+
+/* jangan biarkan tabel menyusut jadi sangat kecil */
+.company-table-wrap { min-height: 220px; }
+
+/* bagian atas lebih ringkas */
+.company-page { padding-top: 16px; padding-bottom: 20px; }
+
+.company-back { margin-bottom: 12px; padding: 8px 14px; }
+
+.company-header { gap: 16px; margin-bottom: 16px; }
+
+.company-header-icon {
+    width: 60px;
+    height: 60px;
+    flex-basis: 60px;
+    border-radius: 18px;
+    font-size: 28px;
+}
+
+.company-header h1 {
+    margin: 6px 0 4px;
+    font-size: clamp(24px, 2.6vw, 32px);
+    letter-spacing: -.8px;
+}
+
+.company-header p { font-size: 12px; line-height: 1.6; }
+
+.company-toolbar { margin-bottom: 14px; }
+.company-search { height: 46px; }

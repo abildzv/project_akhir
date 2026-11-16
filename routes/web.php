@@ -15,6 +15,7 @@ use App\Http\Controllers\SiswaDashboardController;
 use App\Http\Controllers\SiswaCekStatusController;
 use App\Http\Controllers\SiswaProfileController;
 use App\Http\Controllers\SiswaPengajuanController;
+use App\Http\Controllers\PerusahaanController;
 
 /*
 |--------------------------------------------------------------------------
@@ -105,6 +106,16 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         ->name('pengaturan.password.update');
 });
 
+/*
+|--------------------------------------------------------------------------
+| Daftar Perusahaan
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/perusahaan/jurusan/{jurusanId}', [
+    PerusahaanController::class,
+    'index'
+])->whereNumber('jurusanId')->name('perusahaan.index');
 /*
 |--------------------------------------------------------------------------
 | Auth

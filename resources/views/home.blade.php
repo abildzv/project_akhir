@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -39,7 +38,7 @@
         <nav class="nav-menu" id="navMenu">
             <a href="#beranda" class="nav-link active">Beranda</a>
             <a href="#tentang" class="nav-link">Tentang</a>
-            <a href="#alur" class="nav-link">Alur PKL</a>
+            <a href="#perusahaan" class="nav-link">Perusahaan</a>
             <a href="#fitur" class="nav-link">Fitur</a>
             <a href="#faq" class="nav-link">FAQ</a>
 
@@ -77,9 +76,9 @@
                     Mulai Sekarang <i class="ti ti-arrow-up-right"></i>
                 </a>
 
-                <a href="#alur" class="button-secondary">
+                <a href="#perusahaan" class="button-secondary">
                     <span class="play-icon"><i class="ti ti-player-play"></i></span>
-                    Pelajari Alurnya
+                    lihatlah list perusahaannya
                 </a>
             </div>
 
@@ -499,55 +498,125 @@
         </div>
     </section>
 
-    {{-- ================= ALUR PKL ================= --}}
-    <section class="workflow-section" id="alur">
+           {{-- ================= PERUSAHAAN (JURUSAN BISA DIGESER) ================= --}}
+    <section class="workflow-section major-section" id="perusahaan">
         <div class="section-container">
             <div class="section-heading reveal">
-                <span class="section-eyebrow"><span></span>ALUR PENGGUNAAN</span>
-                <h2>Mulai PKL dengan <span class="gradient-text">Langkah yang Jelas.</span></h2>
-                <p>Ikuti tahapan pengajuan dan pelaporan PKL melalui portal sesuai prosedur sekolah.</p>
+                <span class="section-eyebrow"><span></span>DAFTAR PERUSAHAAN</span>
+                <h2>Temukan Perusahaan, <span class="gradient-text">Sesuai Jurusanmu.</span></h2>
+                <p>Pilih jurusan untuk melihat daftar perusahaan yang menyediakan tempat Praktik Kerja Lapangan.</p>
             </div>
 
-            <div class="workflow-grid">
-                <article class="workflow-card reveal">
-                    <div class="workflow-top"><span class="workflow-number">01</span><span class="workflow-icon"><i class="ti ti-login-2"></i></span></div>
+            <div class="major-controls reveal">
+                <span class="major-hint"><i class="ti ti-hand-move"></i> Geser ke samping</span>
+                <div class="major-buttons">
+                    <button type="button" class="major-nav" id="majorPrev" aria-label="Jurusan sebelumnya">
+                        <i class="ti ti-chevron-left"></i>
+                    </button>
+                    <button type="button" class="major-nav" id="majorNext" aria-label="Jurusan berikutnya">
+                        <i class="ti ti-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="major-track reveal" id="majorTrack" tabindex="0" role="region" aria-label="Daftar jurusan PKL">
+
+                <article class="major-card">
+                    <div class="major-top">
+                        <span class="major-number">01</span>
+                        <span class="major-icon"><i class="ti ti-code"></i></span>
+                    </div>
                     <div class="workflow-line"></div>
-                    <h3>Masuk ke Portal</h3>
-                    <p>Login menggunakan akun siswa untuk mengakses fitur pengajuan dan laporan.</p>
+                    <h3>Rekayasa Perangkat Lunak</h3>
+                    <p>PKL di bidang pengembangan aplikasi, web, mobile, dan basis data.</p>
+                    <div class="major-tags"><span>Web</span><span>Mobile</span><span>Database</span></div>
+                    <a href="{{ route('perusahaan.index', 1) }}" class="feature-link">Lihat Perusahaan <i class="ti ti-arrow-up-right"></i></a>
                 </article>
 
-                <article class="workflow-card reveal">
-                    <div class="workflow-top"><span class="workflow-number">02</span><span class="workflow-icon"><i class="ti ti-file-description"></i></span></div>
+                <article class="major-card">
+                    <div class="major-top">
+                        <span class="major-number">02</span>
+                        <span class="major-icon"><i class="ti ti-3d-cube-sphere"></i></span>
+                    </div>
                     <div class="workflow-line"></div>
-                    <h3>Ajukan PKL</h3>
-                    <p>Lengkapi informasi yang dibutuhkan dan kirim pengajuan sesuai ketentuan.</p>
+                    <h3>Desain Pemodelan dan Informasi Bangunan</h3>
+                    <p>PKL di bidang gambar teknik, pemodelan 3D, dan perencanaan bangunan.</p>
+                    <div class="major-tags"><span>Gambar Teknik</span><span>3D</span><span>Perencanaan</span></div>
+                    <a href="{{ route('perusahaan.index', 2) }}" class="feature-link">Lihat Perusahaan <i class="ti ti-arrow-up-right"></i></a>
                 </article>
 
-                <article class="workflow-card reveal">
-                    <div class="workflow-top"><span class="workflow-number">03</span><span class="workflow-icon"><i class="ti ti-cloud-upload"></i></span></div>
+                <article class="major-card">
+                    <div class="major-top">
+                        <span class="major-number">03</span>
+                        <span class="major-icon"><i class="ti ti-chef-hat"></i></span>
+                    </div>
                     <div class="workflow-line"></div>
-                    <h3>Kumpulkan Laporan</h3>
-                    <p>Unggah dokumen laporan kegiatan PKL melalui fitur yang tersedia.</p>
+                    <h3>Kuliner</h3>
+                    <p>PKL di bidang pengolahan makanan, tata boga, dan pelayanan di dapur maupun restoran.</p>
+                    <div class="major-tags"><span>Tata Boga</span><span>Pastry</span><span>Layanan</span></div>
+                    <a href="{{ route('perusahaan.index', 3) }}" class="feature-link">Lihat Perusahaan <i class="ti ti-arrow-up-right"></i></a>
                 </article>
 
-                <article class="workflow-card reveal">
-                    <div class="workflow-top"><span class="workflow-number">04</span><span class="workflow-icon"><i class="ti ti-clipboard-check"></i></span></div>
+                <article class="major-card">
+                    <div class="major-top">
+                        <span class="major-number">04</span>
+                        <span class="major-icon"><i class="ti ti-calculator"></i></span>
+                    </div>
                     <div class="workflow-line"></div>
-                    <h3>Pantau Hasil Verifikasi</h3>
-                    <p>Periksa status laporan dan lakukan perbaikan apabila terdapat permintaan revisi.</p>
+                    <h3>Akuntansi</h3>
+                    <p>PKL di bidang pencatatan keuangan, administrasi, dan penyusunan laporan.</p>
+                    <div class="major-tags"><span>Keuangan</span><span>Pembukuan</span><span>Laporan</span></div>
+                    <a href="{{ route('perusahaan.index', 4) }}" class="feature-link">Lihat Perusahaan <i class="ti ti-arrow-up-right"></i></a>
                 </article>
+
+                <article class="major-card">
+                    <div class="major-top">
+                        <span class="major-number">05</span>
+                        <span class="major-icon"><i class="ti ti-crane"></i></span>
+                    </div>
+                    <div class="workflow-line"></div>
+                    <h3>Teknik Konstruksi dan Pembangunan</h3>
+                    <p>PKL di bidang pelaksanaan pembangunan gedung, struktur, dan pengawasan proyek.</p>
+                    <div class="major-tags"><span>Struktur</span><span>Proyek</span><span>Gedung</span></div>
+                    <a href="{{ route('perusahaan.index', 5) }}" class="feature-link">Lihat Perusahaan <i class="ti ti-arrow-up-right"></i></a>
+                </article>
+
+                <article class="major-card">
+                    <div class="major-top">
+                        <span class="major-number">06</span>
+                        <span class="major-icon"><i class="ti ti-flame"></i></span>
+                    </div>
+                    <div class="workflow-line"></div>
+                    <h3>Teknik Pengelasan</h3>
+                    <p>PKL di bidang pengelasan logam, fabrikasi, dan konstruksi baja di bengkel maupun proyek.</p>
+                    <div class="major-tags"><span>Las</span><span>Fabrikasi</span><span>Logam</span></div>
+                    <a href="{{ route('perusahaan.index', 6) }}" class="feature-link">Lihat Perusahaan <i class="ti ti-arrow-up-right"></i></a>
+                </article>
+
+                <article class="major-card">
+                    <div class="major-top">
+                        <span class="major-number">07</span>
+                        <span class="major-icon"><i class="ti ti-snowflake"></i></span>
+                    </div>
+                    <div class="workflow-line"></div>
+                    <h3>Teknik Pendingin dan Tata Udara</h3>
+                    <p>PKL di bidang instalasi, perawatan, dan perbaikan AC serta sistem pendingin.</p>
+                    <div class="major-tags"><span>AC</span><span>Refrigerasi</span><span>Servis</span></div>
+                    <a href="{{ route('perusahaan.index', 7) }}" class="feature-link">Lihat Perusahaan <i class="ti ti-arrow-up-right"></i></a>
+                </article>
+
             </div>
 
             <div class="workflow-note reveal">
                 <div class="workflow-note-icon"><i class="ti ti-info-circle"></i></div>
                 <div>
-                    <strong>Perhatikan setiap tahapan.</strong>
+                    <strong>Pilih sesuai jurusanmu.</strong>
                     <p>Ikuti petunjuk sekolah dan guru pembimbing. Tahapan serta persyaratan dapat menyesuaikan kebijakan PKL yang berlaku.</p>
                 </div>
             </div>
         </div>
     </section>
-
+    
     {{-- ================= LAPORAN ================= --}}
     <section class="report-section section-container">
         <div class="report-content reveal">
@@ -662,7 +731,7 @@
                 <a href="#beranda">Beranda</a>
                 <a href="#tentang">Tentang</a>
                 <a href="#fitur">Fitur</a>
-                <a href="#alur">Alur PKL</a>
+                <a href="#perusahaan">Perusahaan</a>
             </div>
 
             <div class="footer-column">
@@ -676,7 +745,7 @@
             <div class="footer-column">
                 <h3>Informasi</h3>
                 <a href="#faq">Pertanyaan Umum</a>
-                <a href="#alur">Panduan Penggunaan</a>
+                <a href="#perusahaan">Panduan Penggunaan</a>
                 <a href="#tentang">Tentang Sistem</a>
             </div>
         </div>
@@ -687,7 +756,6 @@
         </div>
     </div>
 </footer>
-
 <script src="{{ asset('js/home.js') }}"></script>
 
 {{-- Animasi perangkat dan dekorasi --}}

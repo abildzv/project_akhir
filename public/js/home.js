@@ -1,4 +1,3 @@
-javascript
 document.addEventListener('DOMContentLoaded', () => {
     const navbar = document.querySelector('.navbar');
     const menuToggle = document.querySelector('.menu-toggle');
@@ -750,4 +749,96 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     animate();
+});
+
+// =========================================================
+// JURUSAN: SLIDER GESER KE SAMPING
+// =========================================================
+document.addEventListener('DOMContentLoaded', () => {
+    const track = document.getElementById('majorTrack');
+    const prevBtn = document.getElementById('majorPrev');
+    const nextBtn = document.getElementById('majorNext');
+
+    if (!track) return;
+
+    const getStep = () => {
+        const card = track.querySelector('.major-card');
+        if (!card) return 300;
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 18;
+        return card.offsetWidth + gap;
+    };
+
+    const updateButtons = () => {
+        const maxScroll = track.scrollWidth - track.clientWidth;
+
+        if (prevBtn) prevBtn.disabled = track.scrollLeft <= 4;
+        if (nextBtn) nextBtn.disabled = track.scrollLeft >= maxScroll - 4;
+    };
+
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+        });
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            track.scrollBy({ left: getStep(), behavior: 'smooth' });
+        });
+    }
+
+    track.addEventListener('scroll', updateButtons, { passive: true });
+    window.addEventListener('resize', updateButtons);
+    updateButtons();
+
+    // Navigasi keyboard (panah kiri/kanan saat track difokuskan).
+    track.addEventListener('keydown', event => {
+        if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            track.scrollBy({ left: getStep(), behavior: 'smooth' });
+        } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+        }
+    });
+
+    // Drag dengan mouse (di HP sudah otomatis bisa di-swipe).
+    let isDown = false;
+    let startX = 0;
+    let startScroll = 0;
+    let moved = false;
+
+    track.addEventListener('pointerdown', event => {
+        if (event.pointerType !== 'mouse') return;
+
+        isDown = true;
+        moved = false;
+        startX = event.clientX;
+        startScroll = track.scrollLeft;
+    });
+
+    window.addEventListener('pointermove', event => {
+        if (!isDown) return;
+
+        const distance = event.clientX - startX;
+
+        if (Math.abs(distance) > 5) {
+            moved = true;
+            track.classList.add('is-dragging');
+        }
+
+        if (moved) {
+            track.scrollLeft = startScroll - distance;
+        }
+    });
+
+    const stopDrag = () => {
+        if (!isDown) return;
+
+        isDown = false;
+        track.classList.remove('is-dragging');
+    };
+
+    window.addEventListener('pointerup', stopDrag);
+    window.addEventListener('pointercancel', stopDrag);
 });
