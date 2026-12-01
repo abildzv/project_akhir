@@ -3816,3 +3816,107 @@ body:has(.company-page) .footer { display: none; }
 
 .company-toolbar { margin-bottom: 14px; }
 .company-search { height: 46px; }
+.navbar {
+    transition:
+        background-color .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease,
+        backdrop-filter .35s ease,
+        -webkit-backdrop-filter .35s ease;
+}
+
+/* Posisi paling atas: tetap putih seperti sekarang */
+.navbar:not(.is-scrolled) {
+    background: rgba(255, 255, 255, .94);
+}
+
+/* Setelah digulir: putih semi-transparan + blur (efek kaca) */
+.navbar.is-scrolled {
+    background: rgba(255, 255, 255, .62);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+    border-bottom-color: rgba(255, 255, 255, .45);
+    box-shadow: 0 10px 30px rgba(10, 25, 70, .18);
+}
+
+/* Teks menu sedikit lebih gelap agar tetap terbaca di atas konten */
+.navbar.is-scrolled .nav-link {
+    color: #3b4f72;
+}
+
+.navbar.is-scrolled .nav-link:hover,
+.navbar.is-scrolled .nav-link.active {
+    color: var(--blue);
+}
+
+.navbar.is-scrolled .brand-name {
+    color: #0f1d44;
+}
+
+.navbar.is-scrolled .brand-name span {
+    color: var(--blue);
+}
+
+/* Menu dropdown di HP tetap solid supaya mudah dibaca */
+@media (max-width: 760px) {
+    .navbar.is-scrolled .nav-menu {
+        background: rgba(255, 255, 255, .97);
+    }
+}
+
+/* Cadangan untuk browser lama tanpa backdrop-filter */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .navbar.is-scrolled {
+        background: rgba(255, 255, 255, .95);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar {
+        transition: none;
+    }
+}
+
+/* =====================================================
+   NAVBAR GLASSMORPHISM — PKL ONLINE
+   Transparan di posisi atas, frosted glass saat scroll.
+   ===================================================== */
+.navbar {
+    background: rgba(239, 246, 255, .42) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(145%);
+    backdrop-filter: blur(10px) saturate(145%);
+    border-bottom-color: rgba(255, 255, 255, .38);
+    box-shadow: none;
+    transition: background .3s ease, backdrop-filter .3s ease,
+                -webkit-backdrop-filter .3s ease, box-shadow .3s ease,
+                border-color .3s ease;
+}
+
+.navbar.is-scrolled {
+    background: rgba(245, 249, 255, .76) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(175%);
+    backdrop-filter: blur(18px) saturate(175%);
+    border-bottom-color: rgba(255, 255, 255, .62);
+    box-shadow: 0 8px 28px rgba(23, 54, 95, .12);
+}
+
+.navbar .brand-name,
+.navbar .nav-link { color: #29466f; }
+.navbar .nav-link:hover,
+.navbar .nav-link.active { color: #2563eb; }
+
+/* Dropdown HP tetap solid dan terbaca. */
+@media (max-width: 760px) {
+    .navbar .nav-menu.active {
+        display: flex;
+        background: rgba(255, 255, 255, .97);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(220, 232, 248, .9);
+        box-shadow: 0 18px 35px rgba(25, 60, 110, .14);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar { transition: none; }
+}

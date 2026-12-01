@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -25,6 +24,27 @@
     @stack('styles')
 </head>
 <body>
+
+@php
+    // ===== FOTO PROFIL USER (dipakai di header) =====
+    $authUser = auth()->user();
+
+    // Urutan pengecekan kolom foto. Hapus yang tidak ada di tabel kamu,
+    // atau tambahkan nama kolom yang kamu pakai di halaman profil.
+    $fotoPath = $authUser?->foto
+        ?? $authUser?->foto_profil
+        ?? $authUser?->avatar
+        ?? $authUser?->photo
+        ?? null;
+
+    $fotoUrl = $fotoPath
+        ? (\Illuminate\Support\Str::startsWith($fotoPath, ['http://', 'https://'])
+            ? $fotoPath
+            : asset('storage/' . $fotoPath))
+        : null;
+
+    $fotoVersi = optional($authUser?->updated_at)->timestamp;
+@endphp
 
 <div class="dashboard-wrapper">
 
@@ -143,8 +163,14 @@
             <div class="top-right">
                 <div class="user">
 
+                    {{-- Avatar: foto user jika ada, ikon jika belum --}}
                     <div class="avatar">
-                        <i class="ti ti-user"></i>
+                        @if ($fotoUrl)
+                            <img src="{{ $fotoUrl }}{{ $fotoVersi ? '?v=' . $fotoVersi : '' }}"
+                                 alt="{{ $authUser?->name ?? 'Foto profil' }}">
+                        @else
+                            <i class="ti ti-user"></i>
+                        @endif
                     </div>
 
                     <div class="user-info">
