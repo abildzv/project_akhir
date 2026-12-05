@@ -818,5 +818,24 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const navbar = document.getElementById('navbar');
+
+    if (!navbar) return;
+
+    function updateNavbarOnScroll() {
+        navbar.classList.toggle('is-scrolled', window.scrollY > 30);
+    }
+
+    window.addEventListener('scroll', updateNavbarOnScroll, {
+        passive: true
+    });
+
+    updateNavbarOnScroll();
+});
+</script>
+
 </body>
 </html>
