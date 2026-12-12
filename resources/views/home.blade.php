@@ -54,7 +54,7 @@
     {{-- ================= HERO ================= --}}
     <section class="hero section-container" id="beranda">
 
-        <div class="hero-content reveal">
+        <div class="hero-content reveal" data-reveal="left">
             <div class="hero-badge">
                 <span class="badge-pulse"></span>
                 PORTAL DIGITAL PRAKTIK KERJA LAPANGAN
@@ -78,43 +78,13 @@
 
                 <a href="#perusahaan" class="button-secondary">
                     <span class="play-icon"><i class="ti ti-player-play"></i></span>
-                    lihatlah list perusahaannya
+                    Lihat Daftar Perusahaan
                 </a>
-            </div>
-
-            <div class="hero-trust">
-                <div class="trust-icon"><i class="ti ti-shield-check"></i></div>
-                <div>
-                    <strong>Pengelolaan Lebih Terstruktur</strong>
-                    <span>Pengajuan dan laporan dalam satu sistem.</span>
-                </div>
             </div>
         </div>
 
         {{-- Laptop dan HP hero --}}
-        <div class="hero-visual reveal" id="heroVisual">
-
-            <div class="hero-decoration" aria-hidden="true">
-                <span class="floating-square square-one"></span>
-                <span class="floating-square square-two"></span>
-                <span class="floating-square square-three"></span>
-                <span class="floating-square square-four"></span>
-                <span class="floating-orbit orbit-one"></span>
-                <span class="floating-orbit orbit-two"></span>
-            </div>
-
-            <div class="visual-orbit orbit-one"></div>
-            <div class="visual-orbit orbit-two"></div>
-
-            <div class="floating-icon floating-icon-one">
-                <i class="ti ti-file-check"></i>
-            </div>
-            <div class="floating-icon floating-icon-two">
-                <i class="ti ti-cloud-upload"></i>
-            </div>
-            <div class="floating-icon floating-icon-three">
-                <i class="ti ti-chart-line"></i>
-            </div>
+        <div class="hero-visual reveal" id="heroVisual" data-reveal="right">
 
             {{-- Laptop --}}
             <div class="hero-laptop">
@@ -180,7 +150,6 @@
                             </div>
                         </div>
 
-                        {{-- Grafik tambahan --}}
                         <div class="preview-mini-chart">
                             <div class="preview-chart-heading">
                                 <strong>Progres Kegiatan</strong>
@@ -266,15 +235,7 @@
                 </div>
             </div>
 
-            {{-- Notifikasi mengambang --}}
-            <div class="floating-notification">
-                <span class="notification-icon"><i class="ti ti-check"></i></span>
-                <div>
-                    <strong>Laporan lebih terarah</strong>
-                    <small>Pantau proses PKL dengan mudah</small>
-                </div>
-            </div>
-
+            {{-- Satu kartu mengambang saja --}}
             <div class="floating-status-card">
                 <span class="floating-status-icon"><i class="ti ti-file-check"></i></span>
                 <div><strong>Status laporan</strong><small>Informasi dalam satu tempat</small></div>
@@ -291,19 +252,19 @@
     <section class="highlight-section">
         <div class="section-container">
             <div class="highlight-grid">
-                <div class="highlight-item reveal">
+                <div class="highlight-item reveal" data-reveal="up">
                     <span class="highlight-icon"><i class="ti ti-file-plus"></i></span>
                     <div><strong>Pengajuan PKL</strong><p>Ajukan data PKL secara terstruktur.</p></div>
                 </div>
-                <div class="highlight-item reveal">
+                <div class="highlight-item reveal" data-reveal="zoom">
                     <span class="highlight-icon"><i class="ti ti-cloud-upload"></i></span>
                     <div><strong>Upload Laporan</strong><p>Kumpulkan laporan kegiatan PKL.</p></div>
                 </div>
-                <div class="highlight-item reveal">
+                <div class="highlight-item reveal" data-reveal="down">
                     <span class="highlight-icon"><i class="ti ti-clipboard-check"></i></span>
                     <div><strong>Verifikasi Laporan</strong><p>Pantau status pemeriksaan laporan.</p></div>
                 </div>
-                <div class="highlight-item reveal">
+                <div class="highlight-item reveal" data-reveal="left">
                     <span class="highlight-icon"><i class="ti ti-chart-dots-3"></i></span>
                     <div><strong>Pantau Progres</strong><p>Ikuti perkembangan proses PKL.</p></div>
                 </div>
@@ -313,7 +274,7 @@
 
     {{-- ================= TENTANG ================= --}}
     <section class="about-section section-container" id="tentang">
-        <div class="about-visual reveal">
+        <div class="about-visual reveal" data-reveal="right">
             <div class="about-decoration decoration-one"></div>
             <div class="about-decoration decoration-two"></div>
 
@@ -332,7 +293,7 @@
             </div>
         </div>
 
-        <div class="about-content reveal">
+        <div class="about-content reveal" data-reveal="up">
             <span class="section-eyebrow"><span></span>TENTANG PLATFORM</span>
             <h2>Satu Platform untuk <span class="gradient-text">Perjalanan PKL Kamu.</span></h2>
             <p>PKL Online merupakan portal yang dirancang untuk membantu siswa dalam proses pengajuan Praktik Kerja Lapangan dan pengelolaan laporan kegiatan PKL.</p>
@@ -350,14 +311,14 @@
 
     {{-- ================= FITUR ================= --}}
     <section class="features-section section-container" id="fitur">
-        <div class="section-heading reveal">
+        <div class="section-heading reveal" data-reveal="zoom">
             <span class="section-eyebrow"><span></span>FITUR UTAMA</span>
             <h2>Semua Kebutuhan PKL, <span class="gradient-text">Lebih Terorganisasi.</span></h2>
             <p>Fitur yang membantu siswa mengelola proses pengajuan dan laporan Praktik Kerja Lapangan.</p>
         </div>
 
         <div class="features-grid">
-            <article class="feature-card reveal">
+            <article class="feature-card reveal" data-reveal="left">
                 <div class="feature-icon icon-blue"><i class="ti ti-file-plus"></i></div>
                 <span class="feature-number">01</span>
                 <h3>Pengajuan PKL</h3>
@@ -366,7 +327,7 @@
                 <div class="feature-decoration"></div>
             </article>
 
-            <article class="feature-card reveal">
+            <article class="feature-card reveal" data-reveal="right">
                 <div class="feature-icon icon-cyan"><i class="ti ti-cloud-upload"></i></div>
                 <span class="feature-number">02</span>
                 <h3>Upload Laporan</h3>
@@ -375,7 +336,7 @@
                 <div class="feature-decoration"></div>
             </article>
 
-            <article class="feature-card reveal">
+            <article class="feature-card reveal" data-reveal="up">
                 <div class="feature-icon icon-indigo"><i class="ti ti-clipboard-check"></i></div>
                 <span class="feature-number">03</span>
                 <h3>Cek Status</h3>
@@ -384,7 +345,7 @@
                 <div class="feature-decoration"></div>
             </article>
 
-            <article class="feature-card reveal">
+            <article class="feature-card reveal" data-reveal="down">
                 <div class="feature-icon icon-sky"><i class="ti ti-chart-line"></i></div>
                 <span class="feature-number">04</span>
                 <h3>Progres Laporan</h3>
@@ -393,7 +354,7 @@
                 <div class="feature-decoration"></div>
             </article>
 
-            <article class="feature-card reveal">
+            <article class="feature-card reveal" data-reveal="zoom">
                 <div class="feature-icon icon-blue"><i class="ti ti-bell-ringing"></i></div>
                 <span class="feature-number">05</span>
                 <h3>Informasi dan Pengumuman</h3>
@@ -402,7 +363,7 @@
                 <div class="feature-decoration"></div>
             </article>
 
-            <article class="feature-card reveal">
+            <article class="feature-card reveal" data-reveal="left">
                 <div class="feature-icon icon-cyan"><i class="ti ti-user-circle"></i></div>
                 <span class="feature-number">06</span>
                 <h3>Profil Siswa</h3>
@@ -415,7 +376,7 @@
 
     {{-- ================= FITUR MOBILE: HP DI KIRI ================= --}}
     <section class="student-mobile-section section-container" id="fitur-mobile">
-        <div class="student-mobile-visual reveal">
+        <div class="student-mobile-visual reveal" data-reveal="right">
             <div class="mobile-decoration" aria-hidden="true">
                 <span class="floating-square square-one"></span>
                 <span class="floating-square square-two"></span>
@@ -482,7 +443,7 @@
             </div>
         </div>
 
-        <div class="student-mobile-content reveal">
+        <div class="student-mobile-content reveal" data-reveal="up">
             <span class="section-eyebrow"><span></span>AKSES DARI PERANGKATMU</span>
             <h2>Fitur Siswa dalam <span class="gradient-text">Genggaman.</span></h2>
             <p>Desain tampilan mobile membantu siswa menemukan informasi penting dengan mudah, baik saat mengakses pengajuan maupun mengelola laporan PKL.</p>
@@ -498,16 +459,16 @@
         </div>
     </section>
 
-           {{-- ================= PERUSAHAAN (JURUSAN BISA DIGESER) ================= --}}
+    {{-- ================= PERUSAHAAN (JURUSAN BISA DIGESER) ================= --}}
     <section class="workflow-section major-section" id="perusahaan">
         <div class="section-container">
-            <div class="section-heading reveal">
+            <div class="section-heading reveal" data-reveal="zoom">
                 <span class="section-eyebrow"><span></span>DAFTAR PERUSAHAAN</span>
                 <h2>Temukan Perusahaan, <span class="gradient-text">Sesuai Jurusanmu.</span></h2>
                 <p>Pilih jurusan untuk melihat daftar perusahaan yang menyediakan tempat Praktik Kerja Lapangan.</p>
             </div>
 
-            <div class="major-controls reveal">
+            <div class="major-controls reveal" data-reveal="down">
                 <span class="major-hint"><i class="ti ti-hand-move"></i> Geser ke samping</span>
                 <div class="major-buttons">
                     <button type="button" class="major-nav" id="majorPrev" aria-label="Jurusan sebelumnya">
@@ -519,7 +480,7 @@
                 </div>
             </div>
 
-            <div class="major-track reveal" id="majorTrack" tabindex="0" role="region" aria-label="Daftar jurusan PKL">
+            <div class="major-track reveal" id="majorTrack" tabindex="0" role="region" aria-label="Daftar jurusan PKL" data-reveal="left">
 
                 <article class="major-card">
                     <div class="major-top">
@@ -607,7 +568,7 @@
 
             </div>
 
-            <div class="workflow-note reveal">
+            <div class="workflow-note reveal" data-reveal="right">
                 <div class="workflow-note-icon"><i class="ti ti-info-circle"></i></div>
                 <div>
                     <strong>Pilih sesuai jurusanmu.</strong>
@@ -616,10 +577,10 @@
             </div>
         </div>
     </section>
-    
+
     {{-- ================= LAPORAN ================= --}}
     <section class="report-section section-container">
-        <div class="report-content reveal">
+        <div class="report-content reveal" data-reveal="up">
             <span class="section-eyebrow"><span></span>PENGELOLAAN LAPORAN</span>
             <h2>Laporan PKL Lebih <span class="gradient-text">Mudah Dipantau.</span></h2>
             <p>Setelah mengumpulkan laporan, siswa dapat memantau status pemeriksaan melalui sistem dan mengetahui langkah selanjutnya yang perlu dilakukan.</p>
@@ -633,7 +594,7 @@
             <a href="{{ url('/login') }}" class="button-primary">Akses Portal <i class="ti ti-arrow-right"></i></a>
         </div>
 
-        <div class="report-visual reveal">
+        <div class="report-visual reveal" data-reveal="zoom">
             <div class="report-glow"></div>
             <div class="report-preview">
                 <div class="report-preview-heading">
@@ -659,30 +620,30 @@
     {{-- ================= KEUNGGULAN ================= --}}
     <section class="benefits-section">
         <div class="section-container">
-            <div class="section-heading reveal">
+            <div class="section-heading reveal" data-reveal="left">
                 <span class="section-eyebrow"><span></span>KENAPA PKL ONLINE?</span>
                 <h2>Proses Lebih Rapi, <span class="gradient-text">Informasi Lebih Jelas.</span></h2>
                 <p>Membantu siswa mengelola kebutuhan administrasi PKL melalui halaman yang saling terhubung.</p>
             </div>
 
             <div class="benefits-grid">
-                <article class="benefit-card reveal"><div class="benefit-icon"><i class="ti ti-layout-dashboard"></i></div><h3>Satu Pusat Informasi</h3><p>Informasi pengajuan, laporan, dan status dapat diakses melalui portal yang sama.</p></article>
-                <article class="benefit-card reveal"><div class="benefit-icon"><i class="ti ti-eye"></i></div><h3>Status Lebih Transparan</h3><p>Siswa dapat memeriksa perkembangan sesuai informasi yang tersedia pada sistem.</p></article>
-                <article class="benefit-card reveal"><div class="benefit-icon"><i class="ti ti-devices"></i></div><h3>Tampilan Responsif</h3><p>Desain disiapkan agar nyaman digunakan pada laptop maupun perangkat seluler.</p></article>
+                <article class="benefit-card reveal" data-reveal="right"><div class="benefit-icon"><i class="ti ti-layout-dashboard"></i></div><h3>Satu Pusat Informasi</h3><p>Informasi pengajuan, laporan, dan status dapat diakses melalui portal yang sama.</p></article>
+                <article class="benefit-card reveal" data-reveal="up"><div class="benefit-icon"><i class="ti ti-eye"></i></div><h3>Status Lebih Transparan</h3><p>Siswa dapat memeriksa perkembangan sesuai informasi yang tersedia pada sistem.</p></article>
+                <article class="benefit-card reveal" data-reveal="down"><div class="benefit-icon"><i class="ti ti-devices"></i></div><h3>Tampilan Responsif</h3><p>Desain disiapkan agar nyaman digunakan pada laptop maupun perangkat seluler.</p></article>
             </div>
         </div>
     </section>
 
     {{-- ================= FAQ ================= --}}
     <section class="faq-section section-container" id="faq">
-        <div class="faq-intro reveal">
+        <div class="faq-intro reveal" data-reveal="zoom">
             <span class="section-eyebrow"><span></span>PERTANYAAN UMUM</span>
             <h2>Ada yang Ingin <span class="gradient-text">Kamu Ketahui?</span></h2>
             <p>Berikut beberapa informasi dasar untuk membantu kamu menggunakan portal PKL Online.</p>
             <div class="faq-contact"><i class="ti ti-message-circle"></i><div><strong>Masih mengalami kendala?</strong><span>Hubungi guru pembimbing PKL.</span></div></div>
         </div>
 
-        <div class="faq-list reveal">
+        <div class="faq-list reveal" data-reveal="left">
             <details class="faq-item"><summary>Apa itu PKL Online?<span class="faq-toggle"><i class="ti ti-plus"></i></span></summary><p>PKL Online adalah portal untuk membantu siswa mengelola pengajuan Praktik Kerja Lapangan, mengumpulkan laporan, dan memantau statusnya.</p></details>
             <details class="faq-item"><summary>Bagaimana cara mengajukan PKL?<span class="faq-toggle"><i class="ti ti-plus"></i></span></summary><p>Masuk ke akun siswa, buka menu Pengajuan PKL, lalu lengkapi data sesuai petunjuk dan ketentuan yang ditetapkan sekolah.</p></details>
             <details class="faq-item"><summary>Bagaimana cara mengumpulkan laporan PKL?<span class="faq-toggle"><i class="ti ti-plus"></i></span></summary><p>Login ke portal, buka menu Upload Laporan, kemudian unggah dokumen sesuai format dan persyaratan yang berlaku.</p></details>
@@ -693,7 +654,7 @@
 
     {{-- ================= CTA ================= --}}
     <section class="cta-section section-container">
-        <div class="cta-card reveal">
+        <div class="cta-card reveal" data-reveal="right">
             <div class="cta-decoration cta-decoration-one"></div>
             <div class="cta-decoration cta-decoration-two"></div>
 
@@ -745,24 +706,36 @@
             <div class="footer-column">
                 <h3>Informasi</h3>
                 <a href="#faq">Pertanyaan Umum</a>
-                <a href="#perusahaan">Panduan Penggunaan</a>
+                <a href="#fitur-mobile">Panduan Penggunaan</a>
                 <a href="#tentang">Tentang Sistem</a>
             </div>
         </div>
 
         <div class="footer-bottom">
-            <span>© {{ date('Y') }} PKL Online. Semua hak dilindungi.</span>
+            <span>&copy; {{ date('Y') }} PKL Online. Semua hak dilindungi.</span>
             <a href="#beranda">Kembali ke atas <i class="ti ti-arrow-up"></i></a>
         </div>
     </div>
 </footer>
+    
+<script src="{{ asset('js/scroll-animation.js') }}" defer></script>
+
 <script src="{{ asset('js/home.js') }}"></script>
 
-{{-- Animasi perangkat dan dekorasi --}}
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+    // Navbar berubah saat halaman digulir.
+    const navbar = document.getElementById('navbar');
+    if (navbar) {
+        const updateNavbarOnScroll = () => {
+            navbar.classList.toggle('is-scrolled', window.scrollY > 30);
+        };
+        window.addEventListener('scroll', updateNavbarOnScroll, { passive: true });
+        updateNavbarOnScroll();
+    }
 
     // Reveal elemen ketika memasuki viewport.
     const revealElements = document.querySelectorAll('.reveal');
@@ -810,30 +783,10 @@ document.addEventListener('DOMContentLoaded', function () {
     // Grafik tumbuh setelah section hero tampil.
     const chart = document.querySelector('.preview-chart-bars');
     if (chart && !reduceMotion) {
-        const bars = chart.querySelectorAll('i');
-        bars.forEach((bar, index) => {
+        chart.querySelectorAll('i').forEach((bar, index) => {
             bar.style.animationDelay = `${index * 100}ms`;
         });
     }
-});
-</script>
-
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const navbar = document.getElementById('navbar');
-
-    if (!navbar) return;
-
-    function updateNavbarOnScroll() {
-        navbar.classList.toggle('is-scrolled', window.scrollY > 30);
-    }
-
-    window.addEventListener('scroll', updateNavbarOnScroll, {
-        passive: true
-    });
-
-    updateNavbarOnScroll();
 });
 </script>
 
