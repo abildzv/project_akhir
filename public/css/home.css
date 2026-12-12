@@ -3317,3 +3317,1213 @@ body {
 @media (max-width: 520px) {
     .footer::after { height: 36px; }
 }
+
+/* =====================================================
+   JURUSAN — kartu geser ke samping (menggantikan Alur PKL)
+===================================================== */
+
+.major-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.major-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #c7dbff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.major-hint i {
+    font-size: 16px;
+    color: #7dd3fc;
+}
+
+.major-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.major-nav {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 13px;
+    color: #fff;
+    background: rgba(255, 255, 255, .12);
+    font-size: 20px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: transform .25s, background .25s, opacity .25s;
+}
+
+.major-nav:hover:not(:disabled) {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, .25);
+}
+
+.major-nav:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+/* track yang bisa digeser */
+.major-track {
+    display: flex;
+    gap: 18px;
+    padding: 6px 4px 22px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    cursor: grab;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, .45) transparent;
+}
+
+.major-track.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    user-select: none;
+}
+
+.major-track.is-dragging a {
+    pointer-events: none;
+}
+
+.major-track:focus-visible {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 4px;
+    border-radius: 12px;
+}
+
+.major-track::-webkit-scrollbar {
+    height: 7px;
+}
+
+.major-track::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.major-track::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, .4);
+    border-radius: 10px;
+}
+
+/* kartu jurusan */
+.major-card {
+    position: relative;
+    flex: 0 0 310px;
+    scroll-snap-align: start;
+    padding: 26px 24px 24px;
+    border: 1px solid #dce8f8;
+    border-radius: 21px;
+    background: #fff;
+    box-shadow: 0 14px 30px rgba(10, 25, 70, .18);
+    transition: transform .3s, box-shadow .3s;
+}
+
+.major-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 38px rgba(10, 25, 70, .28);
+}
+
+.major-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.major-number {
+    color: #c6d9f3;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.major-icon {
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    color: #2563eb;
+    background: #eff6ff;
+    font-size: 24px;
+}
+
+.major-card h3 {
+    margin: 0 0 10px;
+    color: var(--navy);
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+.major-card p {
+    min-height: 62px;
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.major-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.major-tags span {
+    padding: 5px 10px;
+    border-radius: 20px;
+    color: #2563eb;
+    background: #eff6ff;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* responsif */
+@media (max-width: 760px) {
+    .major-card { flex-basis: 280px; }
+}
+
+@media (max-width: 520px) {
+    .major-controls { margin-bottom: 12px; }
+    .major-card { flex-basis: 82%; padding: 22px 20px; }
+    .major-card p { min-height: 0; }
+    .major-nav { width: 38px; height: 38px; }
+}
+
+html { background: #172554; }
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #172554;
+    background-repeat: repeat-y, no-repeat;
+    background-attachment: scroll;
+}
+
+body > main { flex: 1; }
+
+
+/* =====================================================
+   HALAMAN DAFTAR PERUSAHAAN (/perusahaan/jurusan/{id})
+   - Tabel FULL lebar (samping ke samping)
+   - Halaman TIDAK ikut scroll; hanya isi tabel (baris-baris)
+     yang scroll, header tabel tetap menempel di atas.
+   - Dibatasi dengan :has(.company-page) supaya halaman
+     lain (beranda dll.) tidak terpengaruh.
+===================================================== */
+
+/* 1. Kunci tinggi halaman = tinggi layar, jangan scroll di level halaman */
+body:has(.company-page) {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+body:has(.company-page) > main {
+    flex: 1;
+    min-height: 0;                 /* wajib supaya anak flex boleh menyusut */
+    display: flex;
+    flex-direction: column;
+}
+
+/* footer disembunyikan di halaman ini agar tabel dapat ruang maksimal.
+   Hapus baris ini kalau mau footer tetap tampil. */
+body:has(.company-page) .footer { display: none; }
+
+/* 2. Kontainer halaman: selebar layar & mengisi sisa tinggi */
+.company-page {
+    flex: 1;
+    min-height: 0;
+    width: calc(100% - 64px);      /* tepi kiri-kanan 32px */
+    max-width: none;               /* lepas batas 1170px */
+    display: flex;
+    flex-direction: column;
+    padding-top: 24px;
+    padding-bottom: 24px;
+}
+
+/* bagian atas (kembali, judul, cari) ukurannya tetap, tidak menyusut */
+.company-back,
+.company-header,
+.company-toolbar { flex-shrink: 0; }
+
+.company-back {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 12px;
+    color: #fff !important;
+    background: rgba(255, 255, 255, .12);
+    font-size: 12px;
+    font-weight: 700;
+    backdrop-filter: blur(8px);
+}
+
+.company-back:hover {
+    background: rgba(255, 255, 255, .22);
+    transform: translateX(-3px);
+}
+
+/* 3. Header: judul terang, ikon besar */
+.company-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.company-header-icon {
+    width: 84px;
+    height: 84px;
+    flex: 0 0 84px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 24px;
+    color: #fff !important;
+    background: rgba(255, 255, 255, .14);
+    font-size: 40px;
+}
+
+.company-header h1 {
+    margin: 12px 0 10px;
+    color: #fff !important;
+    font-size: clamp(28px, 3.6vw, 42px);
+    line-height: 1.2;
+    letter-spacing: -1.2px;
+}
+
+.company-header p {
+    margin: 0;
+    color: #c7dbff !important;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* 4. Kotak cari */
+.company-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.company-search {
+    position: relative;
+    flex: 1 1 320px;
+    max-width: 440px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 50px;
+    padding: 0 18px;
+    border: 1px solid rgba(255, 255, 255, .4);
+    border-radius: 14px;
+    color: #c7dbff;
+    background: rgba(255, 255, 255, .14);
+    font-size: 18px;
+    backdrop-filter: blur(8px);
+}
+
+.company-search:focus-within {
+    border-color: #7dd3fc;
+    box-shadow: 0 0 0 4px rgba(125, 211, 252, .2);
+}
+
+.company-search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    color: #fff;
+    background: transparent;
+    font: inherit;
+    font-size: 13px;
+}
+
+.company-search input::placeholder { color: #a9c3ee; }
+
+.company-count {
+    padding: 10px 16px;
+    border-radius: 12px;
+    color: #c7dbff;
+    background: rgba(255, 255, 255, .1);
+    font-size: 12px;
+}
+
+.company-count strong { color: #fff; font-size: 14px; }
+
+/* 5. Tabel: area scroll sendiri, header menempel (sticky) */
+.company-table-wrap {
+    flex: 1;                       /* isi seluruh sisa tinggi layar */
+    min-height: 0;                 /* wajib agar overflow bekerja di dalam flex */
+    width: 100%;
+    overflow: auto;                /* scroll HANYA di sini (atas-bawah & kiri-kanan) */
+    overscroll-behavior: contain;  /* scroll tabel tidak "bocor" ke halaman */
+    border: 1px solid #dce8f8;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 18px 40px rgba(5, 15, 50, .35);
+    scrollbar-width: thin;
+    scrollbar-color: #9bb8e8 transparent;
+}
+
+.company-table-wrap::-webkit-scrollbar { width: 9px; height: 9px; }
+.company-table-wrap::-webkit-scrollbar-track { background: transparent; }
+.company-table-wrap::-webkit-scrollbar-thumb {
+    background: #9bb8e8;
+    border-radius: 10px;
+}
+
+.company-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.company-table thead th {
+    position: sticky;              /* header tetap di atas saat baris di-scroll */
+    top: 0;
+    z-index: 2;
+    padding: 16px 20px;
+    color: #fff !important;
+    /* gradasi dibuat 1 garis utuh di semua kolom (tidak putus per kolom) */
+    background: linear-gradient(110deg, #1d4ed8, #0891b2);
+    background-attachment: fixed;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.company-table thead th.col-no { text-align: center; }
+
+.company-table tbody td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #edf2f9;
+    line-height: 1.65;
+    vertical-align: top;
+}
+
+.company-table tbody tr:nth-child(even) { background: #f7faff; }
+.company-table tbody tr:hover { background: #eaf3ff; }
+.company-table tbody tr:last-child td { border-bottom: 0; }
+
+.company-table .col-no {
+    width: 70px;
+    color: #2563eb;
+    font-weight: 800;
+    text-align: center;
+}
+
+.company-table .col-tempat {
+    width: 34%;
+    color: #172554;
+    font-weight: 700;
+}
+
+.company-table .col-alamat { color: #64748b; }
+
+/* 6. Keadaan kosong */
+.company-empty {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 60px 20px;
+    color: #c7dbff;
+    text-align: center;
+    font-size: 13px;
+}
+
+.company-empty i { font-size: 46px; color: #7dd3fc; }
+.company-empty strong { color: #fff; font-size: 16px; }
+
+@media (max-width: 760px) {
+    .company-page { width: calc(100% - 32px); padding-top: 16px; padding-bottom: 16px; }
+    .company-header { flex-direction: row; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .company-header-icon { width: 56px; height: 56px; flex-basis: 56px; font-size: 26px; border-radius: 16px; }
+    .company-header h1 { margin: 6px 0; font-size: 22px; }
+    .company-header p { display: none; }
+    .company-search { max-width: none; flex-basis: 100%; }
+}
+
+
+/* =====================================================
+   FIX HALAMAN PERUSAHAAN
+   1) Elemen [hidden] harus benar-benar hilang
+      (display:grid/flex pada class membuat atribut hidden diabaikan)
+   2) Bagian atas dipadatkan supaya tabel dapat ruang lebih
+===================================================== */
+
+.company-page [hidden],
+.company-page .is-hidden,
+.company-page .hidden {
+    display: none !important;
+}
+
+.company-empty[hidden] { display: none !important; }
+
+/* jangan biarkan tabel menyusut jadi sangat kecil */
+.company-table-wrap { min-height: 220px; }
+
+/* bagian atas lebih ringkas */
+.company-page { padding-top: 16px; padding-bottom: 20px; }
+
+.company-back { margin-bottom: 12px; padding: 8px 14px; }
+
+.company-header { gap: 16px; margin-bottom: 16px; }
+
+.company-header-icon {
+    width: 60px;
+    height: 60px;
+    flex-basis: 60px;
+    border-radius: 18px;
+    font-size: 28px;
+}
+
+.company-header h1 {
+    margin: 6px 0 4px;
+    font-size: clamp(24px, 2.6vw, 32px);
+    letter-spacing: -.8px;
+}
+
+.company-header p { font-size: 12px; line-height: 1.6; }
+
+.company-toolbar { margin-bottom: 14px; }
+.company-search { height: 46px; }
+.navbar {
+    transition:
+        background-color .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease,
+        backdrop-filter .35s ease,
+        -webkit-backdrop-filter .35s ease;
+}
+
+/* Posisi paling atas: tetap putih seperti sekarang */
+.navbar:not(.is-scrolled) {
+    background: rgba(255, 255, 255, .94);
+}
+
+/* Setelah digulir: putih semi-transparan + blur (efek kaca) */
+.navbar.is-scrolled {
+    background: rgba(255, 255, 255, .62);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+    border-bottom-color: rgba(255, 255, 255, .45);
+    box-shadow: 0 10px 30px rgba(10, 25, 70, .18);
+}
+
+/* Teks menu sedikit lebih gelap agar tetap terbaca di atas konten */
+.navbar.is-scrolled .nav-link {
+    color: #3b4f72;
+}
+
+.navbar.is-scrolled .nav-link:hover,
+.navbar.is-scrolled .nav-link.active {
+    color: var(--blue);
+}
+
+.navbar.is-scrolled .brand-name {
+    color: #0f1d44;
+}
+
+.navbar.is-scrolled .brand-name span {
+    color: var(--blue);
+}
+
+/* Menu dropdown di HP tetap solid supaya mudah dibaca */
+@media (max-width: 760px) {
+    .navbar.is-scrolled .nav-menu {
+        background: rgba(255, 255, 255, .97);
+    }
+}
+
+/* Cadangan untuk browser lama tanpa backdrop-filter */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .navbar.is-scrolled {
+        background: rgba(255, 255, 255, .95);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar {
+        transition: none;
+    }
+}
+
+/* =====================================================
+   NAVBAR GLASSMORPHISM — PKL ONLINE
+   Transparan di posisi atas, frosted glass saat scroll.
+   ===================================================== */
+.navbar {
+    background: rgba(239, 246, 255, .42) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(145%);
+    backdrop-filter: blur(10px) saturate(145%);
+    border-bottom-color: rgba(255, 255, 255, .38);
+    box-shadow: none;
+    transition: background .3s ease, backdrop-filter .3s ease,
+                -webkit-backdrop-filter .3s ease, box-shadow .3s ease,
+                border-color .3s ease;
+}
+
+.navbar.is-scrolled {
+    background: rgba(245, 249, 255, .76) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(175%);
+    backdrop-filter: blur(18px) saturate(175%);
+    border-bottom-color: rgba(255, 255, 255, .62);
+    box-shadow: 0 8px 28px rgba(23, 54, 95, .12);
+}
+
+.navbar .brand-name,
+.navbar .nav-link { color: #29466f; }
+.navbar .nav-link:hover,
+.navbar .nav-link.active { color: #2563eb; }
+
+/* Dropdown HP tetap solid dan terbaca. */
+@media (max-width: 760px) {
+    .navbar .nav-menu.active {
+        display: flex;
+        background: rgba(255, 255, 255, .97);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(220, 232, 248, .9);
+        box-shadow: 0 18px 35px rgba(25, 60, 110, .14);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar { transition: none; }
+}
+
+
+/* =====================================================
+   FINAL NAVBAR PILL — SINGLE FLOATING CAPSULE
+   ===================================================== */
+
+/* Header menjadi kapsul utama, bukan full-width bar. */
+header.navbar,
+.navbar {
+    position: sticky;
+    top: 14px;
+    z-index: 1000;
+
+    width: min(1040px, calc(100% - 48px));
+    height: 76px;
+    margin: 14px auto -90px;
+    padding: 0;
+
+    background: rgba(255, 255, 255, .72) !important;
+    border: 1px solid rgba(255, 255, 255, .82) !important;
+    border-radius: 999px;
+    box-shadow: 0 10px 32px rgba(15, 45, 100, .13) !important;
+
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    backdrop-filter: blur(18px) saturate(165%);
+
+    transition: background .3s ease, box-shadow .3s ease,
+                border-color .3s ease;
+}
+
+/* Isi header transparan: hanya ada SATU kapsul. */
+.navbar .navbar-container {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: inherit;
+    box-shadow: none !important;
+}
+
+/* Kapsul sedikit lebih solid ketika halaman digulir. */
+header.navbar.is-scrolled,
+.navbar.is-scrolled {
+    background: rgba(248, 251, 255, .86) !important;
+    border-color: rgba(255, 255, 255, .95) !important;
+    box-shadow: 0 12px 34px rgba(15, 45, 100, .17) !important;
+}
+
+/* Rapikan jarak dan garis aktif agar tidak mencoret tulisan. */
+.navbar .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar .nav-link {
+    position: relative;
+    padding: 12px 0;
+    line-height: 1.3;
+    color: #29466f;
+    text-decoration: none;
+}
+
+.navbar .nav-link::after {
+    bottom: 2px;
+    height: 2px;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #2563eb;
+}
+
+.navbar .nav-login {
+    flex-shrink: 0;
+    border-radius: 999px;
+    padding: 13px 23px;
+}
+
+/* Hilangkan kemungkinan background/balok tambahan di dalam header. */
+.navbar::before,
+.navbar::after,
+.navbar .navbar-container::before,
+.navbar .navbar-container::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .navbar,
+    header.navbar {
+        width: calc(100% - 36px);
+    }
+
+    .navbar .navbar-container {
+        padding: 0 22px;
+    }
+
+    .navbar .nav-menu {
+        gap: 15px;
+    }
+
+    .navbar .nav-link {
+        font-size: 12px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+    .navbar,
+    header.navbar {
+        top: 10px;
+        width: calc(100% - 28px);
+        height: 64px;
+        margin: 10px auto -78px;
+    }
+
+    .navbar .navbar-container {
+        padding: 0 16px;
+    }
+
+    .navbar .mobile-menu-toggle {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(220, 232, 248, .95);
+        border-radius: 50%;
+        color: #19365f;
+        background: rgba(255, 255, 255, .85);
+        font-size: 21px;
+        cursor: pointer;
+    }
+
+    .navbar .nav-menu {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px;
+
+        border: 1px solid rgba(220, 232, 248, .95);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, .97);
+        box-shadow: 0 18px 35px rgba(25, 60, 110, .14);
+
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+    }
+
+    .navbar .nav-menu.is-open {
+        display: flex;
+    }
+
+    .navbar .nav-link {
+        padding: 13px 12px;
+        font-size: 14px;
+    }
+
+    .navbar .nav-link::after {
+        display: none;
+    }
+
+    .navbar .nav-login {
+        justify-content: center;
+        margin-top: 8px;
+    }
+}
+
+@media (max-width: 380px) {
+    .navbar .navbar-container {
+        padding: 0 12px;
+    }
+
+    .navbar .brand-name {
+        font-size: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar {
+        transition: none;
+    }
+}
+
+/* =====================================
+   NAVBAR PILL - COMPACT VERSION
+   ===================================== */
+
+
+/* Glassmorphism Navbar */
+header#navbar.navbar {
+    background: rgba(255, 255, 255, 0.58) !important;
+
+    backdrop-filter: blur(18px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+
+    box-shadow: 0 5px 20px rgba(15, 45, 100, 0.10) !important;
+
+    transition: background 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Saat halaman di-scroll */
+header#navbar.is-scrolled {
+    background: rgba(255, 255, 255, 0.70) !important;
+
+    backdrop-filter: blur(20px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+
+    box-shadow: 0 7px 24px rgba(15, 45, 100, 0.13) !important;
+}
+
+
+header#navbar .navbar-container {
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 24px !important;
+    margin: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* LOGO */
+header#navbar .brand-logo {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    border-radius: 13px !important;
+}
+
+header#navbar .brand-name {
+    font-size: 21px !important;
+}
+
+/* MENU */
+header#navbar .nav-menu {
+    display: flex !important;
+    align-items: center !important;
+    gap: 22px !important;
+}
+
+header#navbar .nav-link {
+    font-size: 14px !important;
+    padding: 8px 0 !important;
+    white-space: nowrap;
+    text-decoration: none !important;
+}
+
+/* LOGIN */
+header#navbar .nav-login {
+    padding: 11px 21px !important;
+    min-height: 42px !important;
+    border-radius: 50px !important;
+    font-size: 14px !important;
+}
+
+/* SCROLL */
+header#navbar.is-scrolled {
+    background: rgba(248, 251, 255, 0.86) !important;
+    box-shadow: 0 10px 28px rgba(15, 45, 100, 0.15) !important;
+}
+
+/* TABLET */
+@media (max-width: 1100px) and (min-width: 761px) {
+    header#navbar.navbar {
+        width: calc(100% - 40px) !important;
+    }
+
+    header#navbar .navbar-container {
+        padding: 0 18px !important;
+    }
+
+    header#navbar .nav-menu {
+        gap: 14px !important;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 760px) {
+    header#navbar.navbar {
+        width: calc(100% - 28px) !important;
+        height: 60px !important;
+        min-height: 60px !important;
+        margin: 10px auto -70px !important;
+        top: 10px !important;
+    }
+
+    header#navbar .navbar-container {
+        padding: 0 14px !important;
+    }
+
+    header#navbar .brand-logo {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+    }
+
+    header#navbar .brand-name {
+        font-size: 18px !important;
+    }
+
+    header#navbar .nav-menu {
+        display: none !important;
+        position: absolute !important;
+        top: calc(100% + 10px) !important;
+        left: 0 !important;
+        right: 0 !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0 !important;
+        padding: 12px !important;
+        background: rgba(255, 255, 255, 0.97) !important;
+        border-radius: 18px !important;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12) !important;
+    }
+
+    header#navbar .nav-menu.is-open {
+        display: flex !important;
+    }
+}
+
+/* =====================================
+   MINI FLOATING NAVBAR
+   ===================================== */
+
+header#navbar.navbar {
+    position: absolute !important;
+    top: 18px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+
+    width: 760px !important;
+    max-width: calc(100% - 40px) !important;
+    height: 52px !important;
+    min-height: 52px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border-radius: 50px !important;
+    background: rgba(255, 255, 255, 0.76) !important;
+    border: 1px solid rgba(255,255,255,.85) !important;
+
+    box-shadow: 0 5px 20px rgba(15,45,100,.10) !important;
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+header#navbar .navbar-container {
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 14px !important;
+    margin: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* LOGO */
+header#navbar .brand-logo {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    border-radius: 10px !important;
+}
+
+header#navbar .brand-name {
+    font-size: 16px !important;
+}
+
+/* MENU */
+header#navbar .nav-menu {
+    display: flex !important;
+    align-items: center !important;
+    gap: 13px !important;
+}
+
+header#navbar .nav-link {
+    font-size: 11px !important;
+    padding: 7px 0 !important;
+    white-space: nowrap !important;
+}
+
+/* LOGIN */
+header#navbar .nav-login {
+    min-height: 32px !important;
+    padding: 7px 14px !important;
+    font-size: 11px !important;
+    border-radius: 30px !important;
+}
+
+/* ACTIVE MENU */
+header#navbar .nav-link::after {
+    height: 2px !important;
+    bottom: 0 !important;
+}
+
+/* MOBILE */
+@media (max-width: 760px) {
+    header#navbar.navbar {
+        width: calc(100% - 28px) !important;
+        height: 52px !important;
+        min-height: 52px !important;
+        top: 12px !important;
+    }
+
+    header#navbar .navbar-container {
+        padding: 0 12px !important;
+    }
+
+    header#navbar .brand-logo {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+    }
+
+    header#navbar .brand-name {
+        font-size: 16px !important;
+    }
+
+    header#navbar .nav-menu {
+        display: none !important;
+        position: absolute !important;
+        top: calc(100% + 8px) !important;
+        left: 0 !important;
+        right: 0 !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0 !important;
+        padding: 10px !important;
+        background: rgba(255,255,255,.97) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 10px 25px rgba(0,0,0,.12) !important;
+    }
+
+    header#navbar .nav-menu.is-open {
+        display: flex !important;
+    }
+}
+
+/* ==========================================
+   FLOATING MINI NAVBAR - FINAL
+   ========================================== */
+
+header#navbar.navbar {
+    position: fixed !important;
+    top: 18px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+
+    width: 620px !important;
+    max-width: calc(100% - 36px) !important;
+    height: 50px !important;
+    min-height: 50px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    z-index: 9999 !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    border-radius: 50px !important;
+    background: rgba(255,255,255,.76) !important;
+    border: 1px solid rgba(255,255,255,.85) !important;
+
+    box-shadow: 0 5px 20px rgba(15,45,100,.12) !important;
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    transition: background .3s ease, box-shadow .3s ease;
+}
+
+/* CONTAINER */
+header#navbar .navbar-container {
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 12px !important;
+    margin: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* LOGO */
+header#navbar .brand-logo {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    border-radius: 9px !important;
+}
+
+header#navbar .brand-name {
+    font-size: 15px !important;
+}
+
+/* MENU */
+header#navbar .nav-menu {
+    display: flex !important;
+    align-items: center !important;
+    gap: 11px !important;
+}
+
+header#navbar .nav-link {
+    font-size: 10px !important;
+    padding: 7px 0 !important;
+    white-space: nowrap !important;
+}
+
+/* LOGIN */
+header#navbar .nav-login {
+    min-height: 30px !important;
+    padding: 6px 13px !important;
+    font-size: 10px !important;
+    border-radius: 30px !important;
+}
+
+/* SCROLL EFFECT */
+header#navbar.is-scrolled {
+    background: rgba(255,255,255,.90) !important;
+    box-shadow: 0 7px 24px rgba(15,45,100,.17) !important;
+}
+
+/* TABLET */
+@media (max-width: 900px) and (min-width: 761px) {
+    header#navbar.navbar {
+        width: 600px !important;
+    }
+
+    header#navbar .nav-menu {
+        gap: 9px !important;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 760px) {
+    header#navbar.navbar {
+        width: calc(100% - 28px) !important;
+        height: 50px !important;
+        min-height: 50px !important;
+        top: 12px !important;
+    }
+
+    header#navbar .brand-logo {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+    }
+
+    header#navbar .nav-menu {
+        display: none !important;
+        position: absolute !important;
+        top: calc(100% + 10px) !important;
+        left: 0 !important;
+        right: 0 !important;
+
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0 !important;
+
+        padding: 12px !important;
+        border-radius: 16px !important;
+        background: rgba(255,255,255,.97) !important;
+        box-shadow: 0 10px 25px rgba(0,0,0,.12) !important;
+    }
+
+    header#navbar .nav-menu.is-open {
+        display: flex !important;
+    }
+}

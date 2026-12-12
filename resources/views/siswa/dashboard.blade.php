@@ -38,7 +38,7 @@
         </div>
     </section>
 
-    {{-- Ringkasan Statistik --}}
+    {{-- Ringkasan Statistik (gaya Rentify) --}}
     <section class="section">
         <div class="section-heading">
             <div>
@@ -59,7 +59,7 @@
                         <div class="stat-icon {{ $item['warna'] ?? '' }}">
                             <i class="ti {{ $item['ikon'] ?? 'ti-chart-bar' }}"></i>
                         </div>
-                        <i class="ti ti-chart-bar stat-dots"></i>
+                        <i class="ti ti-dots stat-dots"></i>
                     </div>
 
                     <p class="stat-label">{{ $item['label'] ?? '-' }}</p>
@@ -71,7 +71,8 @@
                         @endif
                     </h3>
 
-                    <p class="stat-description">{{ $item['keterangan'] ?? '' }}</p>
+                    {{-- Opsional: isi 'tren' => 'up' atau 'warn' dari controller untuk warna hijau/oranye --}}
+                    <p class="stat-description {{ $item['tren'] ?? '' }}">{{ $item['keterangan'] ?? '' }}</p>
                 </article>
             @endforeach
         </div>
@@ -175,37 +176,28 @@
 
     </section>
 
-    {{-- Pengumuman dan Identitas Siswa --}}
+    {{-- Analitik Pengajuan (pengganti Pengumuman) dan Identitas Siswa --}}
     <section class="bottom-grid">
 
-        <article class="panel announcement-panel">
-            <div class="panel-heading">
+        <article class="chart-card analytic-panel">
+            <div class="chart-heading">
                 <div>
-                    <h2>Pengumuman</h2>
-                    <p>Pengingat terkait kegiatan PKL.</p>
+                    <h3>Analitik Pengajuan</h3>
+                    <p>Jumlah pengajuan PKL per bulan.</p>
                 </div>
 
-                <span class="heading-icon">
-                    <i class="ti ti-speakerphone"></i>
-                </span>
+                <div class="chart-total">
+                    <small>TOTAL PENGAJUAN</small>
+                    <strong>{{ array_sum($grafikPengajuan['data'] ?? []) }}</strong>
+                </div>
             </div>
 
-            <div class="announcement-list">
-                @forelse ($pengumuman ?? [] as $item)
-                    <div class="announcement-item">
-                        <div class="announcement-icon {{ $item['warna'] ?? '' }}">
-                            <i class="ti ti-bell-ringing"></i>
-                        </div>
+            <div class="chart-legend-inline">
+                <span><i class="dot"></i> Pengajuan</span>
+            </div>
 
-                        <div>
-                            <h3>{{ $item['judul'] ?? '-' }}</h3>
-                            <p>{{ $item['isi'] ?? '' }}</p>
-                            <span>{{ $item['tanggal'] ?? '-' }}</span>
-                        </div>
-                    </div>
-                @empty
-                    <p>Belum ada pengumuman.</p>
-                @endforelse
+            <div class="chart-container">
+                <canvas id="grafikPengajuan"></canvas>
             </div>
         </article>
 
@@ -288,4 +280,55 @@
 </script>
 
 <script src="{{ asset('js/dashboard-siswa.js') }}"></script>
+
+{{-- Grafik garis Analitik Pengajuan --}}
+<script>
+    (function () {
+        const el = document.getElementById('grafikPengajuan');
+        if (!el) return;
+
+       const labels = @json($grafikPengajuan['labels']);
+const data   = @json($grafikPengajuan['data']);
+
+        const ctx = el.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 0, 220);
+        grad.addColorStop(0, 'rgba(37, 99, 235, .25)');
+        grad.addColorStop(1, 'rgba(37, 99, 235, 0)');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Pengajuan',
+                    data: data,
+                    borderColor: '#2563eb',
+                    backgroundColor: grad,
+                    fill: true,
+                    tension: .45,
+                    borderWidth: 2.5,
+                    pointRadius: 3,
+                    pointBackgroundColor: '#2563eb'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { backgroundColor: '#142f70', padding: 10 }
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 } } },
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#edf1f8' },
+                        border: { display: false },
+                        ticks: { color: '#94a3b8', font: { size: 10 }, precision: 0 }
+                    }
+                }
+            }
+        });
+    })();
+</script>
 @endpush
