@@ -1,25 +1,55 @@
 /* =========================================================
    PENGATURAN
    File: public/css/pengaturan.css
-   Tema: sama dengan Dashboard Admin (ungu, putih, lavender)
+   Tema: BIRU (sama dengan landing page & halaman admin lain)
 
-   CATATAN: file ini memakai variabel warna dari admin.css
-   (--primary, --lavender, --ink, --line, dst). Pastikan
-   admin.css dimuat lebih dulu (sudah ada di layouts/admin).
+   Warna didefinisikan langsung di .pengaturan-page, jadi
+   file ini TIDAK lagi bergantung pada variabel ungu admin.css.
 
    DAFTAR ISI
+   00. Variabel warna
    01. Dasar halaman
    02. Header halaman (banner)
    03. Notifikasi (sukses / error)
    04. Layout kartu
    05. Kepala kartu
    06. Pratinjau profil
-   07. Formulir
-   08. Tombol simpan
-   09. Informasi sistem
-   10. Responsif
-   11. Aksesibilitas
+   07. Formulir (input, tanggal, textarea)
+   08. Saklar buka/tutup pengajuan
+   09. Tombol simpan
+   10. Informasi sistem
+   11. Responsif
+   12. Aksesibilitas
    ========================================================= */
+
+
+/* =========================================================
+   00. VARIABEL WARNA (BIRU)
+   ========================================================= */
+.pengaturan-page {
+    --primary:       #2878f5;
+    --primary-dark:  #1d5fd1;
+    --primary-soft:  #eaf3ff;
+    --cyan:          #40b9ef;
+
+    --ink:           #102b59;
+    --text:          #19365f;
+    --muted:         #7c8eaa;
+    --line:          #e0ebfa;
+    --card:          #ffffff;
+    --field:         #f8fbff;
+
+    --green:         #16a34a;
+    --green-soft:    #dcfce7;
+    --orange-soft:   #fff3e0;
+    --red:           #dc2626;
+    --red-soft:      #fee2e2;
+
+    --radius-lg:     20px;
+    --radius-md:     14px;
+    --shadow-sm:     0 14px 34px rgba(30, 88, 160, .08);
+    --shadow-md:     0 18px 38px rgba(29, 99, 201, .22);
+}
 
 
 /* =========================================================
@@ -27,16 +57,18 @@
    ========================================================= */
 .pengaturan-page {
     color: var(--text);
-    font-family: inherit;   /* ikut Plus Jakarta Sans dari admin.css */
+    font-family: inherit;
     padding: 0 0 30px;
+}
+
+.pengaturan-page * {
+    box-sizing: border-box;
 }
 
 
 /* =========================================================
-   02. HEADER HALAMAN (banner gradasi seperti dashboard)
+   02. HEADER HALAMAN (banner gradasi biru)
    ========================================================= */
-
-/* Kotak banner */
 .pengaturan-header {
     position: relative;
     overflow: hidden;
@@ -49,12 +81,11 @@
     border-radius: var(--radius-lg);
     color: #fff;
     background:
-        radial-gradient(circle at 85% 20%, rgba(255, 255, 255, .22), transparent 38%),
-        linear-gradient(120deg, #4B38B8 0%, #6551D9 55%, #8B79F5 100%);
+        radial-gradient(circle at 85% 20%, rgba(255, 255, 255, .20), transparent 38%),
+        linear-gradient(115deg, #123a80 0%, #236fe3 58%, #35a8ec 100%);
     box-shadow: var(--shadow-md);
 }
 
-/* Hiasan lingkaran di pojok banner */
 .pengaturan-header::after {
     content: '';
     position: absolute;
@@ -72,7 +103,6 @@
     z-index: 1;
 }
 
-/* Label kecil di atas judul */
 .pengaturan-eyebrow {
     display: inline-block;
     margin-bottom: 10px;
@@ -85,7 +115,6 @@
     letter-spacing: .08em;
 }
 
-/* Judul */
 .pengaturan-header h1 {
     margin: 0 0 6px;
     color: #fff;
@@ -94,16 +123,14 @@
     letter-spacing: -.5px;
 }
 
-/* Deskripsi */
 .pengaturan-header p {
     margin: 0;
     max-width: 480px;
-    color: rgba(255, 255, 255, .85);
+    color: rgba(255, 255, 255, .86);
     font-size: 13.5px;
     line-height: 1.6;
 }
 
-/* Kotak ikon kaca di kanan banner */
 .pengaturan-header-icon {
     display: grid;
     flex-shrink: 0;
@@ -134,16 +161,16 @@
     font-weight: 600;
 }
 
-/* Sukses */
 .pengaturan-page .alert-success {
-    background: var(--green-soft);
-    color: #12945F;
+    border: 1px solid #bbf7d0;
+    background: #f0fdf4;
+    color: #15803d;
 }
 
-/* Error validasi */
 .pengaturan-page .alert-danger {
-    background: var(--red-soft);
-    color: #D63A50;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
 }
 
 .pengaturan-page .alert ul {
@@ -155,16 +182,16 @@
 /* =========================================================
    04. LAYOUT KARTU
    ========================================================= */
-
-/* Grid 2 kolom (kartu Informasi Sistem memanjang penuh) */
 .pengaturan-layout {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
+    align-items: stretch;      /* kartu sejajar & sama tinggi */
 }
 
-/* Kartu putih */
 .pengaturan-card {
+    display: flex;
+    flex-direction: column;
     padding: 26px;
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
@@ -172,12 +199,22 @@
     box-shadow: var(--shadow-sm);
 }
 
+/* form mengisi sisa tinggi kartu, tombol turun ke dasar kartu */
+.pengaturan-card > form {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.pengaturan-card > form > .btn-simpan {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
 
 /* =========================================================
    05. KEPALA KARTU
    ========================================================= */
-
-/* Ikon + judul kartu */
 .pengaturan-card-header {
     display: flex;
     align-items: center;
@@ -187,7 +224,6 @@
     border-bottom: 1px dashed var(--line);
 }
 
-/* Kotak ikon (ungu muda = profil) */
 .pengaturan-icon {
     display: grid;
     flex-shrink: 0;
@@ -200,8 +236,8 @@
     font-size: 22px;
 }
 
-.pengaturan-icon.keamanan { background: var(--orange-soft); color: #E89A12; }   /* Keamanan */
-.pengaturan-icon.sistem   { background: var(--green-soft);  color: var(--green); } /* Sistem */
+.pengaturan-icon.pengajuan { background: #e5fbff;           color: #18b7dc; }
+.pengaturan-icon.sistem    { background: var(--green-soft); color: var(--green); }
 
 .pengaturan-card-header h5 {
     margin: 0 0 3px;
@@ -221,8 +257,6 @@
 /* =========================================================
    06. PRATINJAU PROFIL
    ========================================================= */
-
-/* Baris avatar + nama */
 .profil-preview {
     display: flex;
     align-items: center;
@@ -233,7 +267,6 @@
     background: var(--primary-soft);
 }
 
-/* Avatar inisial */
 .profil-avatar {
     display: grid;
     flex-shrink: 0;
@@ -241,11 +274,11 @@
     width: 54px;
     height: 54px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--primary), #8B79F5);
+    background: linear-gradient(135deg, var(--primary), var(--cyan));
     color: #fff;
     font-size: 22px;
     font-weight: 800;
-    box-shadow: 0 8px 18px rgba(101, 81, 217, .3);
+    box-shadow: 0 8px 18px rgba(40, 120, 245, .3);
 }
 
 .profil-preview h6 {
@@ -262,7 +295,7 @@
 
 
 /* =========================================================
-   07. FORMULIR
+   07. FORMULIR (input, tanggal, textarea)
    ========================================================= */
 .form-group-custom {
     margin-bottom: 18px;
@@ -276,38 +309,148 @@
     font-weight: 700;
 }
 
-.form-group-custom input {
+.form-group-custom input,
+.form-group-custom textarea {
     display: block;
     width: 100%;
-    height: 46px;
-    padding: 0 16px;
     outline: none;
     border: 1px solid var(--line);
     border-radius: 12px;
-    background: #FAFAFF;
+    background: var(--field);
     color: var(--ink);
     font-family: inherit;
     font-size: 13px;
     transition: border-color .2s, box-shadow .2s, background .2s;
 }
 
-.form-group-custom input:focus {
-    border-color: var(--primary);
-    background: #fff;
-    box-shadow: 0 0 0 4px rgba(101, 81, 217, .12);
+.form-group-custom input {
+    height: 46px;
+    padding: 0 16px;
 }
 
-/* Teks bantuan di bawah input */
+.form-group-custom textarea {
+    padding: 13px 16px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.form-group-custom input:focus,
+.form-group-custom textarea:focus {
+    border-color: var(--primary);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(40, 120, 245, .13);
+}
+
 .form-group-custom small {
     display: block;
     margin-top: 7px;
     color: var(--muted);
     font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Dua kolom (tanggal buka & tutup) */
+.form-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.form-row-2 .form-group-custom {
+    margin-bottom: 0;
+}
+
+.form-hint {
+    margin: 8px 0 18px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
 }
 
 
 /* =========================================================
-   08. TOMBOL SIMPAN
+   08. SAKLAR BUKA / TUTUP PENGAJUAN
+   ========================================================= */
+.toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--field);
+}
+
+.toggle-row strong {
+    display: block;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.toggle-row > div span {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: 52px;
+    height: 30px;
+    cursor: pointer;
+}
+
+.switch input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.switch-slider {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: #cbd8ec;
+    transition: background .25s;
+}
+
+.switch-slider::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(16, 43, 89, .25);
+    transition: transform .25s;
+}
+
+.switch input:checked + .switch-slider {
+    background: linear-gradient(110deg, var(--primary), #35a7f5);
+}
+
+.switch input:checked + .switch-slider::before {
+    transform: translateX(22px);
+}
+
+.switch input:focus-visible + .switch-slider {
+    outline: 3px solid rgba(40, 120, 245, .35);
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   09. TOMBOL SIMPAN
    ========================================================= */
 .btn-simpan {
     display: inline-flex;
@@ -318,33 +461,29 @@
     padding: 0 22px;
     border: 0;
     border-radius: 12px;
-    background: linear-gradient(135deg, var(--primary), #7C69EE);
+    background: linear-gradient(110deg, var(--primary), #35a7f5);
     color: #fff;
     font-family: inherit;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 8px 18px rgba(101, 81, 217, .28);
-    transition: transform .2s, box-shadow .2s, background .2s;
+    box-shadow: 0 10px 20px rgba(40, 120, 245, .28);
+    transition: transform .25s, box-shadow .25s;
 }
 
 .btn-simpan:hover {
-    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-    transform: translateY(-2px);
-    box-shadow: 0 12px 24px rgba(101, 81, 217, .36);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 26px rgba(40, 120, 245, .42);
 }
 
 
 /* =========================================================
-   09. INFORMASI SISTEM
+   10. INFORMASI SISTEM
    ========================================================= */
-
-/* Kartu memanjang penuh */
 .info-sistem-card {
     grid-column: 1 / -1;
 }
 
-/* Satu baris informasi (berbentuk kapsul seperti tabel) */
 .info-sistem-row {
     display: flex;
     justify-content: space-between;
@@ -353,7 +492,7 @@
     margin-bottom: 8px;
     padding: 14px 18px;
     border-radius: 12px;
-    background: #FAFAFF;
+    background: var(--field);
     font-size: 13px;
     transition: background .2s;
 }
@@ -366,42 +505,41 @@
     margin-bottom: 0;
 }
 
-/* Label di kiri */
 .info-sistem-row > span:first-child {
     color: var(--muted);
     font-weight: 500;
 }
 
-/* Nilai di kanan */
 .info-sistem-row strong {
     color: var(--ink);
     font-weight: 700;
     text-align: right;
 }
 
-/* Pill status Aktif */
-.status-aktif {
+/* Pill status (Aktif / Dibuka / Ditutup) */
+.status-aktif,
+.status-tutup {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     padding: 5px 12px;
     border-radius: 999px;
-    background: var(--green-soft);
-    color: #12945F;
     font-size: 12px;
     font-weight: 700;
 }
 
-.status-aktif i {
+.status-aktif { background: var(--green-soft); color: #15803d; }
+.status-tutup { background: var(--red-soft);   color: #b91c1c; }
+
+.status-aktif i,
+.status-tutup i {
     font-size: 7px;
 }
 
 
 /* =========================================================
-   10. RESPONSIF
+   11. RESPONSIF
    ========================================================= */
-
-/* Tablet: kartu jadi 1 kolom */
 @media (max-width: 992px) {
     .pengaturan-layout {
         grid-template-columns: 1fr;
@@ -412,7 +550,6 @@
     }
 }
 
-/* HP */
 @media (max-width: 576px) {
     .pengaturan-header {
         padding: 22px 20px;
@@ -430,6 +567,14 @@
         padding: 18px;
     }
 
+    .form-row-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row-2 .form-group-custom + .form-group-custom {
+        margin-top: 14px;
+    }
+
     .btn-simpan {
         width: 100%;
     }
@@ -441,16 +586,16 @@
 
 
 /* =========================================================
-   11. AKSESIBILITAS
+   12. AKSESIBILITAS
    ========================================================= */
 .pengaturan-page button:focus-visible,
 .pengaturan-page a:focus-visible,
-.pengaturan-page input:focus-visible {
-    outline: 3px solid rgba(101, 81, 217, .35);
+.pengaturan-page input:focus-visible,
+.pengaturan-page textarea:focus-visible {
+    outline: 3px solid rgba(40, 120, 245, .35);
     outline-offset: 2px;
 }
 
-/* Hormati pengguna yang mematikan animasi */
 @media (prefers-reduced-motion: reduce) {
     .pengaturan-page * {
         transition: none !important;

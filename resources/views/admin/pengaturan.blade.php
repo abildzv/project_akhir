@@ -8,7 +8,15 @@
 @endpush
 
 @section('content')
-{{-- container-fluid dihapus agar lebar sama dengan halaman lain --}}
+
+@php
+    // $pengaturan dikirim dari PengaturanController@index
+    $pengaturan = $pengaturan ?? null;
+
+    $dibukaSetting = $pengaturan ? (bool) $pengaturan->pengajuan_dibuka : true;
+    $sedangBuka    = $pengaturan ? $pengaturan->isOpen() : true;
+@endphp
+
 <div class="pengaturan-page">
 
     {{-- =====================================================
@@ -18,7 +26,7 @@
         <div>
             <span class="pengaturan-eyebrow">AKUN ADMINISTRATOR</span>
             <h1>Pengaturan</h1>
-            <p>Kelola profil dan keamanan akun administrator.</p>
+            <p>Kelola profil akun dan pengaturan pengajuan PKL.</p>
         </div>
         <div class="pengaturan-header-icon">
             <i class="bi bi-gear-fill"></i>
@@ -104,58 +112,78 @@
             </form>
         </div>
 
-        {{-- 3b. Keamanan akun --}}
+        {{-- 3b. Pengaturan pengajuan PKL --}}
         <div class="pengaturan-card">
             <div class="pengaturan-card-header">
-                <div class="pengaturan-icon keamanan">
-                    <i class="bi bi-shield-lock"></i>
+                <div class="pengaturan-icon pengajuan">
+                    <i class="bi bi-calendar-check"></i>
                 </div>
                 <div>
-                    <h5>Keamanan Akun</h5>
-                    <p>Perbarui password administrator.</p>
+                    <h5>Pengaturan Pengajuan PKL</h5>
+                    <p>Atur kapan siswa dapat mengajukan PKL.</p>
                 </div>
             </div>
 
-            <form action="{{ route('admin.pengaturan.password.update') }}"
+            <form action="{{ route('admin.pengaturan.pengajuan.update') }}"
                   method="POST">
                 @csrf
                 @method('PUT')
 
-                <div class="form-group-custom">
-                    <label for="password_lama">Password Lama</label>
-                    <input type="password"
-                           id="password_lama"
-                           name="password_lama"
-                           autocomplete="current-password"
-                           required>
-                </div>
+                {{-- Saklar buka / tutup --}}
+                <div class="toggle-row">
+                    <div>
+                        <strong>Pengajuan PKL dibuka</strong>
+                        <span>Matikan untuk menutup pengajuan baru dari siswa.</span>
+                    </div>
 
-                <div class="form-group-custom">
-                    <label for="password">Password Baru</label>
-                    <input type="password"
-                           id="password"
-                           name="password"
-                           minlength="8"
-                           autocomplete="new-password"
-                           required>
-                    <small>Minimal 8 karakter.</small>
-                </div>
-
-                <div class="form-group-custom">
-                    <label for="password_confirmation">
-                        Konfirmasi Password Baru
+                    <label class="switch" for="pengajuan_dibuka">
+                        <input type="hidden" name="pengajuan_dibuka" value="0">
+                        <input type="checkbox"
+                               id="pengajuan_dibuka"
+                               name="pengajuan_dibuka"
+                               value="1"
+                               {{ old('pengajuan_dibuka', $dibukaSetting) ? 'checked' : '' }}>
+                        <span class="switch-slider"></span>
                     </label>
-                    <input type="password"
-                           id="password_confirmation"
-                           name="password_confirmation"
-                           minlength="8"
-                           autocomplete="new-password"
-                           required>
+                </div>
+
+                {{-- Periode pengajuan --}}
+                <div class="form-row-2">
+                    <div class="form-group-custom">
+                        <label for="tanggal_mulai">Tanggal Pembukaan</label>
+                        <input type="date"
+                               id="tanggal_mulai"
+                               name="tanggal_mulai"
+                               value="{{ old('tanggal_mulai', $pengaturan?->tanggal_mulai?->format('Y-m-d')) }}">
+                    </div>
+
+                    <div class="form-group-custom">
+                        <label for="tanggal_selesai">Tanggal Penutupan</label>
+                        <input type="date"
+                               id="tanggal_selesai"
+                               name="tanggal_selesai"
+                               value="{{ old('tanggal_selesai', $pengaturan?->tanggal_selesai?->format('Y-m-d')) }}">
+                    </div>
+                </div>
+
+                <p class="form-hint">
+                    Kosongkan tanggal jika pengajuan tidak dibatasi periode.
+                </p>
+
+                {{-- Pengumuman untuk siswa --}}
+                <div class="form-group-custom">
+                    <label for="pengumuman">Pengumuman untuk Siswa</label>
+                    <textarea id="pengumuman"
+                              name="pengumuman"
+                              rows="3"
+                              maxlength="500"
+                              placeholder="Contoh: Pengajuan PKL dibuka 1 sampai 30 November.">{{ old('pengumuman', $pengaturan?->pengumuman) }}</textarea>
+                    <small>Ditampilkan kepada siswa, terutama saat pengajuan ditutup.</small>
                 </div>
 
                 <button type="submit" class="btn-simpan">
-                    <i class="bi bi-shield-check"></i>
-                    Perbarui Password
+                    <i class="bi bi-save"></i>
+                    Simpan Pengaturan
                 </button>
             </form>
         </div>
@@ -185,6 +213,19 @@
             <div class="info-sistem-row">
                 <span>Pengguna Aktif</span>
                 <strong>{{ $admin->name }}</strong>
+            </div>
+
+            <div class="info-sistem-row">
+                <span>Pengajuan PKL</span>
+                @if ($sedangBuka)
+                    <span class="status-aktif">
+                        <i class="bi bi-circle-fill"></i> Dibuka
+                    </span>
+                @else
+                    <span class="status-tutup">
+                        <i class="bi bi-circle-fill"></i> Ditutup
+                    </span>
+                @endif
             </div>
 
             <div class="info-sistem-row">

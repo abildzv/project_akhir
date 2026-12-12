@@ -9,7 +9,21 @@ class PengajuanPkl extends Model
 {
     protected $table = 'pengajuan_pkls';
 
-    public function user():BelongsTo
+    protected $fillable = [
+        'user_id',
+        'nama',
+        'nis',
+        'kelas',
+        'jurusan',
+        'instansi',
+        'alamat',
+        'tanggal_mulai',
+        'tanggal_selesai',
+        'surat_pengajuan',
+        'status',
+    ];
+
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }

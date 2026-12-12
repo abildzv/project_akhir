@@ -90,6 +90,11 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::patch('/pengajuan/{id}/status', [PengajuanController::class, 'updateStatus'])
         ->name('pengajuan.updateStatus');
 
+    Route::get('/pengajuan/{id}/dokumen', [
+            PengajuanController::class,
+            'dokumen'
+        ])->name('pengajuan.dokumen');
+
     // Data Siswa
     Route::get('/siswa', [SiswaController::class, 'index'])
         ->name('siswa.index');
@@ -101,8 +106,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::put('/pengaturan/profil', [PengaturanController::class, 'updateProfil'])
         ->name('pengaturan.profil.update');
 
-    Route::put('/pengaturan/password', [PengaturanController::class, 'updatePassword'])
-        ->name('pengaturan.password.update');
+    Route::put('/pengaturan/pengajuan', [PengaturanController::class, 'updatePengajuan'])
+        ->name('pengaturan.pengajuan.update');
 });
 
 /*
