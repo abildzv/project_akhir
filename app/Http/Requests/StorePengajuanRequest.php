@@ -26,7 +26,7 @@ class StorePengajuanRequest extends FormRequest
     {
         return [
             'nama'     => ['required', 'string', 'max:100'],
-            'nis'      => ['required', 'string', 'max:20'],
+            'nis' => ['required', 'digits_between:4,10'],
             'kelas'    => ['nullable', 'string', 'max:50'],
             'jurusan'  => ['required', Rule::in(self::JURUSAN)],
             'instansi' => ['required', 'string', 'max:150'],
@@ -39,8 +39,8 @@ class StorePengajuanRequest extends FormRequest
         return [
             'nama.required'     => 'Nama lengkap wajib diisi.',
             'nama.max'          => 'Nama lengkap maksimal 100 karakter.',
-            'nis.required'      => 'NIS / NISN wajib diisi.',
-            'nis.max'           => 'NIS / NISN maksimal 20 karakter.',
+            'nis.required'       => 'NIS/NISN wajib diisi.',
+            'nis.digits_between' => 'NIS/NISN harus berupa angka 4 sampai 10 digit.',
             'jurusan.required'  => 'Jurusan wajib dipilih.',
             'jurusan.in'        => 'Jurusan yang dipilih tidak valid.',
             'instansi.required' => 'Nama instansi wajib diisi.',

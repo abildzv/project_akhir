@@ -85,18 +85,28 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="nis">NIS / NISN <span>*</span></label>
-                    <div class="input-wrap">
-                        <i class="ti ti-id input-icon"></i>
-                        <input type="text" id="nis" name="nis"
-                            value="{{ old('nis', $siswa['nis'] ?? '') }}"
-                            placeholder="Masukkan NIS atau NISN" required>
-                    </div>
-                    @error('nis')
-                        <small class="error-text">{{ $message }}</small>
-                    @enderror
+                <label for="nis">NIS / NISN <span>*</span></label>
+                <div class="input-wrap">
+                    <i class="ti ti-id input-icon"></i>
+                    <input
+                        type="text"
+                        id="nis"
+                        name="nis"
+                        value="{{ old('nis') }}"
+                        placeholder="Masukkan NIS atau NISN"
+                        inputmode="numeric"
+                        pattern="[0-9]{4,10}"
+                        minlength="4"
+                        maxlength="10"
+                        oninput="this.value = this.value.replace(/\D/g, '')"
+                        required
+                    >
                 </div>
-
+                @error('nis')
+                    <small class="error-text">{{ $message }}</small>
+                @enderror
+            </div>
+            
                 <div class="form-group">
                     <label for="kelas">Kelas</label>
                     <div class="input-wrap">
