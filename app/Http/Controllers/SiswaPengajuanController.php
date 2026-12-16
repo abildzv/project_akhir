@@ -38,4 +38,5 @@ class SiswaPengajuanController extends Controller
             ->route('siswa.pengajuan')
             ->with('success', 'Pengajuan PKL berhasil dikirim. Silakan cek statusnya secara berkala.');
     }
+    
 }

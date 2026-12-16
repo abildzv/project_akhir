@@ -960,3 +960,10 @@ html[data-theme="dark"] .pkl-page .success-message {
         transition-duration: .01ms !important;
     }
 }
+        .input-wrap input.is-invalid,
+        .input-wrap select.is-invalid {
+        border-color: #ef4444;
+        background: #fef2f2;
+        }
+        .error-text { color: #dc2626; font-size: 13px; margin-top: 6px; display: block; }
+        .error-text[hidden] { display: none; }

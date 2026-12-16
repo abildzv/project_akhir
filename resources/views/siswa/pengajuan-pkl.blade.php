@@ -95,16 +95,14 @@
                         value="{{ old('nis') }}"
                         placeholder="Masukkan NIS atau NISN"
                         inputmode="numeric"
-                        pattern="[0-9]{4,10}"
-                        minlength="4"
-                        maxlength="10"
-                        oninput="this.value = this.value.replace(/\D/g, '')"
+                        autocomplete="off"
+                        data-min="4"
+                        data-max="10"
                         required
                     >
                 </div>
-                @error('nis')
-                    <small class="error-text">{{ $message }}</small>
-                @enderror
+                <small class="error-text" id="nisError" role="alert"
+                    @unless($errors->has('nis')) hidden @endunless>{{ $errors->first('nis') }}</small>
             </div>
             
                 <div class="form-group">

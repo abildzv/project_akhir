@@ -156,3 +156,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     filterApplications();
 });
+const modalStatus = document.getElementById('modalStatus');
+modalStatus.textContent = status;   // 'status' = nilai data-status dari tombol
+modalStatus.className = 'status-pill ' + (
+  status === 'Disetujui' ? 'approved' :
+  status === 'Ditolak'   ? 'rejected' : 'waiting'
+);

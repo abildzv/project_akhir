@@ -25,7 +25,7 @@ class StorePengajuanRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nama'     => ['required', 'string', 'max:100'],
+            'nama' => ['required', 'string', 'max:100'],
             'nis' => ['required', 'digits_between:4,10'],
             'kelas'    => ['nullable', 'string', 'max:50'],
             'jurusan'  => ['required', Rule::in(self::JURUSAN)],
