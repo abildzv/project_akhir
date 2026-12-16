@@ -50,13 +50,18 @@ class PengaturanController extends Controller
             ->with('success', 'Profil admin berhasil diperbarui.');
     }
 
+    
     public function updatePengajuan(Request $request)
     {
         $validated = $request->validate([
             'pengajuan_dibuka' => ['required', 'boolean'],
-            'tanggal_mulai'    => ['nullable', 'date'],
-            'tanggal_selesai'  => ['nullable', 'date', 'after_or_equal:tanggal_mulai'],
-            'pengumuman'       => ['nullable', 'string', 'max:500'],
+            'tanggal_mulai' => ['nullable', 'date'],
+            'tanggal_selesai' => [
+                'nullable',
+                'date',
+                'after_or_equal:tanggal_mulai'
+            ],
+            'pengumuman' => ['nullable', 'string', 'max:500'],
         ], [
             'tanggal_selesai.after_or_equal' =>
                 'Tanggal penutupan tidak boleh sebelum tanggal pembukaan.',
@@ -64,9 +69,17 @@ class PengaturanController extends Controller
                 'Pengumuman maksimal 500 karakter.',
         ]);
 
-        PengaturanPkl::current()->update($validated);
+        $pengaturan = PengaturanPkl::current();
+
+        $pengaturan->update([
+            'pengajuan_dibuka' => (bool) $validated['pengajuan_dibuka'],
+            'tanggal_mulai' => $validated['tanggal_mulai'] ?? null,
+            'tanggal_selesai' => $validated['tanggal_selesai'] ?? null,
+            'pengumuman' => $validated['pengumuman'] ?? null,
+        ]);
 
         return redirect()->route('admin.pengaturan.index')
-            ->with('success', 'Pengaturan pengajuan PKL berhasil disimpan.');
+            ->with('success', 'Pengaturan pengajuan PKL berhasil diperbarui.');
     }
+
 }

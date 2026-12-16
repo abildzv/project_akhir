@@ -330,8 +330,8 @@ a { text-decoration: none; }
     color: #fff;
     background:
         radial-gradient(circle at 85% 20%, rgba(255, 255, 255, .22), transparent 38%),
-        linear-gradient(120deg, #1D4ED8 0%, #2563EB 55%, #3B82F6 100%);
-    box-shadow: var(--shadow-md);
+        linear-gradient(120deg, #1D4ED8 0%, #1e3a8a 60%, #142f70);
+    box-shadow: 0 18px 40px rgba(29, 78, 216, .22);
 }
 
 /* Hiasan lingkaran di pojok kanan bawah banner */

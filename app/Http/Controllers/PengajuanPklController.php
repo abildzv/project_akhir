@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\PengaturanPkl;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\View\View;
+use Illuminate\Http\RedirectResponse;
 
 class PengajuanPklController extends Controller
 {
-    
     // Menampilkan halaman form pengajuan PKL
     public function index(): View
     {
@@ -17,25 +20,56 @@ class PengajuanPklController extends Controller
             'jurusan' => 'Rekayasa Perangkat Lunak',
         ];
 
-        return view('siswa.pengajuan-pkl', compact('siswa'));
+        // Mengambil pengaturan PKL dari admin
+        $pengaturan = PengaturanPkl::current();
+
+        // Memeriksa apakah pengajuan sedang dibuka
+        $pengajuanDibuka = $pengaturan->isOpen();
+
+        return view('siswa.pengajuan-pkl', compact(
+            'siswa',
+            'pengaturan',
+            'pengajuanDibuka'
+        ));
     }
 
     // Memproses pengajuan PKL
     public function store(Request $request): RedirectResponse
     {
+        // Periksa status pengajuan dari admin
+        $pengaturan = PengaturanPkl::current();
+
+        if (!$pengaturan->isOpen()) {
+            return redirect('/pengajuan-pkl')
+                ->with(
+                    'error',
+                    'Pengajuan PKL sedang ditutup. Silakan tunggu informasi pembukaan dari admin.'
+                );
+        }
+
+        // Validasi data pengajuan
         $validated = $request->validate([
-            'nama' => 'required|string|max:255',
-            'nis' => 'required|string|max:50',
-            'kelas' => 'nullable|string|max:50',
-            'jurusan' => 'required|string|max:100',
-            'instansi' => 'required|string|max:255',
-            'alamat' => 'required|string|max:255',
-            'tanggal_mulai' => 'required|date',
-            'tanggal_selesai' => 'required|date|after_or_equal:tanggal_mulai',
-            'surat_pengajuan' => 'required|file|mimes:pdf|max:2048',
+            'nama' => ['required', 'string', 'max:255'],
+            'nis' => ['required', 'string', 'max:50'],
+            'kelas' => ['nullable', 'string', 'max:50'],
+            'jurusan' => ['required', 'string', 'max:100'],
+            'instansi' => ['required', 'string', 'max:255'],
+            'alamat' => ['required', 'string', 'max:255'],
+            'tanggal_mulai' => ['required', 'date'],
+            'tanggal_selesai' => [
+                'required',
+                'date',
+                'after_or_equal:tanggal_mulai',
+            ],
+            'surat_pengajuan' => [
+                'required',
+                'file',
+                'mimes:pdf',
+                'max:2048',
+            ],
         ]);
 
-        // Simpan file PDF ke storage Laravel
+        // Simpan dokumen PDF
         $path = $request->file('surat_pengajuan')
             ->store('surat-pengajuan-pkl', 'local');
 
@@ -60,4 +94,3 @@ class PengajuanPklController extends Controller
             ->with('success', 'Pengajuan PKL berhasil dikirim!');
     }
 }
-

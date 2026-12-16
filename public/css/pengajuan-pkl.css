@@ -960,3 +960,130 @@ html[data-theme="dark"] .pkl-page .success-message {
         transition-duration: .01ms !important;
     }
 }
+
+/* NOTIFIKASI PENGAJUAN DITUTUP */
+.pkl-closed-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 30px;
+    margin: 24px 0;
+    background: linear-gradient(135deg, #ffffff 0%, #f3f6ff 100%);
+    border: 1px solid #dce5f5;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(30, 58, 138, 0.06);
+}
+
+.pkl-closed-icon {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8efff;
+    color: #1e40af;
+    border-radius: 16px;
+    font-size: 30px;
+}
+
+.pkl-closed-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.pkl-closed-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #4165b5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.pkl-closed-content h2 {
+    margin: 0 0 10px;
+    color: #172554;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.pkl-closed-content > p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.pkl-closed-schedule {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 22px;
+    padding: 15px 17px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    color: #3155a4;
+}
+
+.pkl-closed-schedule > i {
+    font-size: 24px;
+}
+
+.pkl-closed-schedule div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.pkl-closed-schedule strong {
+    color: #334155;
+    font-size: 13px;
+}
+
+.pkl-closed-schedule span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.pkl-closed-footer {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.pkl-closed-footer i {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #4165b5;
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    .pkl-closed-card {
+        gap: 14px;
+        padding: 20px;
+    }
+
+    .pkl-closed-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 13px;
+        font-size: 24px;
+    }
+
+    .pkl-closed-content h2 {
+        font-size: 17px;
+    }
+
+    .pkl-closed-content > p {
+        font-size: 13px;
+    }
+}
