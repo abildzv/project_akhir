@@ -50,7 +50,6 @@
 
     {{-- SIDEBAR --}}
     <aside class="side" id="sidebar">
-
         <div class="brand">
             <div class="brand-icon">
                 <i class="ti ti-school"></i>
