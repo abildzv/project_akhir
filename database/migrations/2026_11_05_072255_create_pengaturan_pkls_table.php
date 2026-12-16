@@ -11,8 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('pengajuan_pkls', function (Blueprint $table) {
+        Schema::create('pengaturan_pkls', function (Blueprint $table) {
             $table->id();
+            $table->boolean('pengajuan_dibuka')->default(true);
+            $table->date('tanggal_mulai')->nullable();
+            $table->date('tanggal_selesai')->nullable();
+            $table->text('pengumuman')->nullable();
             $table->timestamps();
         });
     }
@@ -22,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('pengajuan_pkls');
+        Schema::dropIfExists('pengaturan_pkls');
     }
 };

@@ -90,7 +90,6 @@
                 </div>
 
                 <div class="topbar-right">
-                    <span class="online-dot"></span>
                     <span class="topbar-admin">Admin</span>
                     <i class="bi bi-person-circle fs-4"></i>
                 </div>

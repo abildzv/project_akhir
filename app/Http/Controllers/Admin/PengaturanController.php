@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\PengaturanPkl;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 
 class PengaturanController extends Controller
@@ -19,7 +19,9 @@ class PengaturanController extends Controller
                 ->with('error', 'Silakan login terlebih dahulu.');
         }
 
-        return view('admin.pengaturan', compact('admin'));
+        $pengaturan = PengaturanPkl::current();
+
+        return view('admin.pengaturan', compact('admin', 'pengaturan'));
     }
 
     public function updateProfil(Request $request)
@@ -48,25 +50,36 @@ class PengaturanController extends Controller
             ->with('success', 'Profil admin berhasil diperbarui.');
     }
 
-    public function updatePassword(Request $request)
+    
+    public function updatePengajuan(Request $request)
     {
-        $request->validate([
-            'password_lama' => ['required', 'current_password'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        $validated = $request->validate([
+            'pengajuan_dibuka' => ['required', 'boolean'],
+            'tanggal_mulai' => ['nullable', 'date'],
+            'tanggal_selesai' => [
+                'nullable',
+                'date',
+                'after_or_equal:tanggal_mulai'
+            ],
+            'pengumuman' => ['nullable', 'string', 'max:500'],
         ], [
-            'password_lama.current_password' =>
-                'Password lama yang kamu masukkan tidak sesuai.',
-            'password.confirmed' =>
-                'Konfirmasi password baru tidak cocok.',
-            'password.min' =>
-                'Password baru minimal 8 karakter.',
+            'tanggal_selesai.after_or_equal' =>
+                'Tanggal penutupan tidak boleh sebelum tanggal pembukaan.',
+            'pengumuman.max' =>
+                'Pengumuman maksimal 500 karakter.',
         ]);
 
-        $admin = Auth::user();
-        $admin->password = Hash::make($request->password);
-        $admin->save();
+        $pengaturan = PengaturanPkl::current();
+
+        $pengaturan->update([
+            'pengajuan_dibuka' => (bool) $validated['pengajuan_dibuka'],
+            'tanggal_mulai' => $validated['tanggal_mulai'] ?? null,
+            'tanggal_selesai' => $validated['tanggal_selesai'] ?? null,
+            'pengumuman' => $validated['pengumuman'] ?? null,
+        ]);
 
         return redirect()->route('admin.pengaturan.index')
-            ->with('success', 'Password berhasil diganti.');
+            ->with('success', 'Pengaturan pengajuan PKL berhasil diperbarui.');
     }
+
 }

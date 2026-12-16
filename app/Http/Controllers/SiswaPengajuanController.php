@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Exceptions\PengajuanSudahAdaException;
 use App\Http\Requests\StorePengajuanRequest;
+use App\Models\PengaturanPkl;
 use App\Services\PengajuanService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,13 +16,25 @@ class SiswaPengajuanController extends Controller
 
     public function create(Request $request): View
     {
+        $pengaturan = PengaturanPkl::current();
+
         return view('siswa.pengajuan-pkl', [
             'pengajuan' => $this->service->pengajuanTerbaru($request->user()),
+            'pengaturan' => $pengaturan,
+            'pengajuanDibuka' => $pengaturan->isOpen(),
         ]);
     }
 
     public function store(StorePengajuanRequest $request): RedirectResponse
     {
+        // Cek status pengajuan dari admin
+        if (!PengaturanPkl::current()->isOpen()) {
+            return back()->with(
+                'error',
+                'Pengajuan PKL sedang ditutup oleh admin.'
+            );
+        }
+
         try {
             $this->service->ajukan(
                 $request->user(),
@@ -36,7 +49,10 @@ class SiswaPengajuanController extends Controller
 
         return redirect()
             ->route('siswa.pengajuan')
-            ->with('success', 'Pengajuan PKL berhasil dikirim. Silakan cek statusnya secara berkala.');
+            ->with(
+                'success',
+                'Pengajuan PKL berhasil dikirim. Silakan cek statusnya secara berkala.'
+            );
     }
     
 }

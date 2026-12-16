@@ -1,343 +1,357 @@
-
 @extends('layouts.admin')
 
 @section('title', 'Data Pengajuan PKL')
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('css/pengajuan.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/pengajuan.css') }}">
 @endpush
 
 @section('content')
-<div class="pengajuan-page">
+    <div class="pengajuan-page">
 
-    {{-- HEADER HALAMAN --}}
-    <div class="pengajuan-header">
-        <div>
-            <span class="pengajuan-eyebrow">MANAJEMEN PKL</span>
-            <h1>Data Pengajuan PKL</h1>
-            <p>Kelola dan pantau seluruh pengajuan PKL siswa.</p>
-        </div>
-
-        <div class="pengajuan-header-icon">
-            <i class="bi bi-clipboard2-check"></i>
-        </div>
-    </div>
-
-    {{-- RINGKASAN --}}
-    <div class="pengajuan-stats">
-
-        <div class="pengajuan-stat-card">
-            <div class="pengajuan-stat-icon stat-blue">
-                <i class="bi bi-files"></i>
-            </div>
+        {{-- HEADER HALAMAN --}}
+        <div class="pengajuan-header">
             <div>
-                <p>Total Pengajuan</p>
-                <h3>{{ $totalPengajuan ?? 0 }}</h3>
+                <span class="pengajuan-eyebrow">MANAJEMEN PKL</span>
+                <h1>Data Pengajuan PKL</h1>
+                <p>Kelola dan pantau seluruh pengajuan PKL siswa.</p>
+            </div>
+
+            <div class="pengajuan-header-icon">
+                <i class="bi bi-clipboard2-check"></i>
             </div>
         </div>
 
-        <div class="pengajuan-stat-card">
-            <div class="pengajuan-stat-icon stat-orange">
-                <i class="bi bi-clock-history"></i>
+        {{-- RINGKASAN PENGAJUAN --}}
+        <div class="pengajuan-stats">
+
+            {{-- TOTAL PENGAJUAN --}}
+            <div class="pengajuan-stat-card">
+                <div class="pengajuan-stat-icon stat-blue">
+                    <i class="bi bi-files"></i>
+                </div>
+
+                <div>
+                    <p>Total Pengajuan</p>
+                    <h3>{{ $totalPengajuan ?? 0 }}</h3>
+                </div>
             </div>
-            <div>
-                <p>Menunggu</p>
-                <h3>{{ $menungguVerifikasi ?? 0 }}</h3>
+
+            {{-- PENGAJUAN MENUNGGU --}}
+            <div class="pengajuan-stat-card">
+                <div class="pengajuan-stat-icon stat-orange">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+
+                <div>
+                    <p>Menunggu</p>
+                    <h3>{{ $menungguVerifikasi ?? 0 }}</h3>
+                </div>
             </div>
+
+            {{-- PENGAJUAN DISETUJUI --}}
+            <div class="pengajuan-stat-card">
+                <div class="pengajuan-stat-icon stat-green">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+
+                <div>
+                    <p>Disetujui</p>
+                    <h3>{{ $disetujui ?? 0 }}</h3>
+                </div>
+            </div>
+
+            {{-- PENGAJUAN DITOLAK --}}
+            <div class="pengajuan-stat-card">
+                <div class="pengajuan-stat-icon stat-red">
+                    <i class="bi bi-x-circle"></i>
+                </div>
+
+                <div>
+                    <p>Ditolak</p>
+                    <h3>{{ $ditolak ?? 0 }}</h3>
+                </div>
+            </div>
+
         </div>
 
-        <div class="pengajuan-stat-card">
-            <div class="pengajuan-stat-icon stat-green">
-                <i class="bi bi-check-circle"></i>
-            </div>
-            <div>
-                <p>Disetujui</p>
-                <h3>{{ $disetujui ?? 0 }}</h3>
-            </div>
-        </div>
+        {{-- PANEL DATA PENGAJUAN --}}
+        <div class="pengajuan-panel">
 
-        <div class="pengajuan-stat-card">
-            <div class="pengajuan-stat-icon stat-red">
-                <i class="bi bi-x-circle"></i>
-            </div>
-            <div>
-                <p>Ditolak</p>
-                <h3>{{ $ditolak ?? 0 }}</h3>
-            </div>
-        </div>
+            {{-- HEADER PANEL --}}
+            <div class="pengajuan-panel-header">
+                <div>
+                    <h2>Daftar Pengajuan</h2>
+                    <p>Informasi pengajuan PKL yang dikirimkan siswa.</p>
+                </div>
 
-    </div>
-
-    {{-- TABEL PENGAJUAN --}}
-    <div class="pengajuan-panel">
-
-        <div class="pengajuan-panel-header">
-            <div>
-                <h2>Daftar Pengajuan</h2>
-                <p>Informasi pengajuan PKL yang dikirimkan siswa.</p>
+                <span class="pengajuan-total">
+                    {{ isset($pengajuan) ? $pengajuan->total() : 0 }} data
+                </span>
             </div>
 
-            <span class="pengajuan-total">
-                {{ isset($pengajuan) ? $pengajuan->total() : 0 }} data
-            </span>
-        </div>
+            {{-- FORM PENCARIAN DAN FILTER --}}
+            <form
+                action="{{ url('/admin/pengajuan') }}"
+                method="GET"
+                class="pengajuan-filter"
+            >
 
-        {{-- PENCARIAN DAN FILTER --}}
-        <form action="{{ url('/admin/pengajuan') }}"
-              method="GET"
-              class="pengajuan-filter">
+                {{-- INPUT PENCARIAN --}}
+                <div class="pengajuan-search">
+                    <i class="bi bi-search"></i>
 
-            <div class="pengajuan-search">
-                <i class="bi bi-search"></i>
+                    <input
+                        type="text"
+                        name="search"
+                        value="{{ request('search') }}"
+                        placeholder="Cari nama siswa atau NIS..."
+                        aria-label="Cari nama siswa atau NIS"
+                    >
+                </div>
 
-                <input
-                    type="text"
-                    name="search"
-                    value="{{ request('search') }}"
-                    placeholder="Cari nama siswa atau NIS..."
-                    aria-label="Cari nama siswa atau NIS">
-            </div>
+                {{-- FILTER STATUS --}}
+                <div class="pengajuan-filter-status">
+                    <i class="bi bi-funnel"></i>
 
-            <div class="pengajuan-filter-status">
-                <i class="bi bi-funnel"></i>
+                    <select
+                        name="status"
+                        aria-label="Filter status"
+                    >
+                        <option value="">Semua Status</option>
 
-                <select name="status" aria-label="Filter status">
+                        <option
+                            value="menunggu"
+                            {{ request('status') === 'menunggu' ? 'selected' : '' }}
+                        >
+                            Menunggu
+                        </option>
 
-                    <option value="">Semua Status</option>
+                        <option
+                            value="disetujui"
+                            {{ request('status') === 'disetujui' ? 'selected' : '' }}
+                        >
+                            Disetujui
+                        </option>
 
-                    <option value="menunggu"
-                        {{ request('status') === 'menunggu' ? 'selected' : '' }}>
-                        Menunggu
-                    </option>
+                        <option
+                            value="ditolak"
+                            {{ request('status') === 'ditolak' ? 'selected' : '' }}
+                        >
+                            Ditolak
+                        </option>
+                    </select>
+                </div>
 
-                    <option value="disetujui"
-                        {{ request('status') === 'disetujui' ? 'selected' : '' }}>
-                        Disetujui
-                    </option>
+                {{-- TOMBOL CARI --}}
+                <button
+                    type="submit"
+                    class="btn-filter"
+                >
+                    <i class="bi bi-search"></i>
+                    Cari
+                </button>
 
-                    <option value="ditolak"
-                        {{ request('status') === 'ditolak' ? 'selected' : '' }}>
-                        Ditolak
-                    </option>
+                {{-- TOMBOL RESET --}}
+                <a
+                    href="{{ url('/admin/pengajuan') }}"
+                    class="btn-reset"
+                >
+                    Reset
+                </a>
 
-                </select>
-            </div>
+            </form>
 
-            <button type="submit" class="btn-filter">
-                <i class="bi bi-search"></i>
-                Cari
-            </button>
+            {{-- TABEL DATA PENGAJUAN --}}
+            <div class="pengajuan-table-wrapper">
 
-            <a href="{{ url('/admin/pengajuan') }}" class="btn-reset">
-                Reset
-            </a>
+                <table class="pengajuan-table">
 
-        </form>
-
-        {{-- TABEL --}}
-        <div class="pengajuan-table-wrapper">
-
-            <table class="pengajuan-table">
-
-                <thead>
-                    <tr>
-                        <th>No.</th>
-                        <th>Nama Siswa</th>
-                        <th>NIS/NISN</th>
-                        <th>Kelas</th>
-                        <th>Jurusan</th>
-                        <th>Tempat PKL</th>
-                        <th>Tanggal Pengajuan</th>
-                        <th>Dokumen Pengajuan</th>
-                        <th>Status</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    @forelse($pengajuan ?? [] as $item)
-
-                        @php
-
-                            // STATUS PENGAJUAN
-                            $status = $item->status instanceof \App\Enums\StatusPengajuan
-                                ? $item->status->value
-                                : ($item->status ?? 'menunggu');
-
-                            $status = strtolower((string) $status);
-
-                            // DATA SISWA
-                            $user = $item->user;
-
-                            $nama = $user?->name
-                                ?? $item->nama_siswa
-                                ?? '-';
-
-                            $nis = $item->nis
-                                ?? $user?->nis
-                                ?? '-';
-
-                            $kelas = $item->kelas
-                                ?? $user?->kelas
-                                ?? '-';
-
-                            $jurusan = $item->jurusan
-                                ?? $user?->jurusan
-                                ?? '-';
-
-                            $tempat = $item->tempat
-                                ?? $item->tempat_pkl
-                                ?? '-';
-
-                            // DOKUMEN
-                            $dokumen = $item->dokumen ?? null;
-
-                            // CLASS STATUS
-                            $statusClass = match ($status) {
-                                'menunggu' => 'status-menunggu',
-                                'disetujui' => 'status-disetujui',
-                                'ditolak' => 'status-ditolak',
-                                default => 'status-menunggu',
-                            };
-
-                            // NOMOR URUT
-                            $nomor = $loop->iteration;
-
-                            if (method_exists($pengajuan, 'currentPage')) {
-                                $nomor += ($pengajuan->currentPage() - 1)
-                                    * $pengajuan->perPage();
-                            }
-
-                        @endphp
-
+                    {{-- HEADER KOLOM --}}
+                    <thead>
                         <tr>
+                            <th>No.</th>
+                            <th>Nama Siswa</th>
+                            <th>NIS/NISN</th>
+                            <th>Kelas</th>
+                            <th>Jurusan</th>
+                            <th>Tempat PKL</th>
+                            <th>Tanggal Pengajuan</th>
+                            <th>Dokumen Pengajuan</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
 
-                            {{-- NOMOR --}}
-                            <td>{{ $nomor }}</td>
+                    {{-- ISI TABEL --}}
+                    <tbody>
 
-                            {{-- NAMA SISWA --}}
-                            <td>
-                                <div class="pengajuan-student">
+                        @forelse($pengajuan ?? [] as $item)
 
-                                    <div class="pengajuan-avatar">
-                                        {{ strtoupper(substr($nama, 0, 1)) }}
+                            @php
+                                // STATUS PENGAJUAN
+                                $status = $item->status instanceof \App\Enums\StatusPengajuan
+                                    ? $item->status->value
+                                    : ($item->status ?? 'menunggu');
+
+                                $status = strtolower((string) $status);
+
+                                // DATA SISWA
+                                $user = $item->user;
+
+                                $nama = $item->nama
+                                    ?? $user?->name
+                                    ?? '-';
+
+                                $nis = $item->nis ?? '-';
+                                $kelas = $item->kelas ?? '-';
+                                $jurusan = $item->jurusan ?? '-';
+
+                                // TEMPAT PKL
+                                $tempat = $item->instansi ?? '-';
+
+                                // DOKUMEN PENGAJUAN
+                                $dokumen = $item->dokumen_path;
+
+                                // CLASS STATUS
+                                $statusClass = match ($status) {
+                                    'menunggu' => 'status-menunggu',
+                                    'disetujui' => 'status-disetujui',
+                                    'ditolak' => 'status-ditolak',
+                                    default => 'status-menunggu',
+                                };
+
+                                // NOMOR URUT
+                                $nomor = $loop->iteration;
+
+                                if (method_exists($pengajuan, 'currentPage')) {
+                                    $nomor += ($pengajuan->currentPage() - 1)
+                                        * $pengajuan->perPage();
+                                }
+                            @endphp
+
+                            <tr>
+
+                                {{-- NOMOR --}}
+                                <td>
+                                    {{ $nomor }}
+                                </td>
+
+                                {{-- NAMA SISWA --}}
+                                <td>
+                                    <div class="pengajuan-student">
+
+                                        <div class="pengajuan-avatar">
+                                            {{ strtoupper(substr($nama, 0, 1)) }}
+                                        </div>
+
+                                        <strong>
+                                            {{ $nama }}
+                                        </strong>
+
+                                    </div>
+                                </td>
+
+                                {{-- NIS/NISN --}}
+                                <td>
+                                    {{ $nis }}
+                                </td>
+
+                                {{-- KELAS --}}
+                                <td>
+                                    {{ $kelas }}
+                                </td>
+
+                                {{-- JURUSAN --}}
+                                <td>
+                                    {{ $jurusan }}
+                                </td>
+
+                                {{-- TEMPAT PKL --}}
+                                <td>
+                                    {{ $tempat }}
+                                </td>
+
+                                {{-- TANGGAL PENGAJUAN --}}
+                                <td>
+                                    {{ $item->created_at
+                                        ? $item->created_at->format('d M Y')
+                                        : '-' }}
+                                </td>
+
+                                {{-- DOKUMEN PENGAJUAN --}}
+                                <td>
+                                    @if($dokumen)
+                                        <a
+                                            href="{{ route('admin.pengajuan.dokumen', $item->id) }}"
+                                            class="btn-detail"
+                                            title="Unduh dokumen"
+                                        >
+                                            <i class="bi bi-file-earmark-pdf"></i>
+                                            Lihat Dokumen
+                                        </a>
+                                    @else
+                                        -
+                                    @endif
+                                </td>
+
+                                {{-- STATUS PENGAJUAN --}}
+                                <td>
+                                    <span class="pengajuan-badge {{ $statusClass }}">
+                                        <span></span>
+                                        {{ ucfirst($status) }}
+                                    </span>
+                                </td>
+
+                                {{-- AKSI DETAIL --}}
+                                <td>
+                                    <a
+                                        href="{{ route('admin.pengajuan.show', $item->id) }}"
+                                        class="btn-detail"
+                                        title="Lihat detail"
+                                    >
+                                        <i class="bi bi-eye"></i>
+                                        Detail
+                                    </a>
+                                </td>
+
+                            </tr>
+
+                        @empty
+
+                            {{-- KONDISI DATA KOSONG --}}
+                            <tr>
+                                <td colspan="10">
+
+                                    <div class="pengajuan-empty">
+                                        <i class="bi bi-inbox"></i>
+
+                                        <h3>Belum ada pengajuan</h3>
+
+                                        <p>
+                                            Data pengajuan siswa akan muncul di sini.
+                                        </p>
                                     </div>
 
-                                    <strong>{{ $nama }}</strong>
+                                </td>
+                            </tr>
 
-                                </div>
-                            </td>
+                        @endforelse
 
-                            {{-- NIS --}}
-                            <td>{{ $nis }}</td>
+                    </tbody>
 
-                            {{-- KELAS --}}
-                            <td>{{ $kelas }}</td>
+                </table>
 
-                            {{-- JURUSAN --}}
-                            <td>{{ $jurusan }}</td>
+            </div>
 
-                            {{-- TEMPAT PKL --}}
-                            <td>{{ $tempat }}</td>
-
-                            {{-- TANGGAL --}}
-                            <td>
-                                {{ $item->created_at
-                                    ? $item->created_at->format('d M Y')
-                                    : '-' }}
-                            </td>
-
-                            {{-- DOKUMEN --}}
-                            <td>
-
-                                @if($dokumen)
-
-                                    <a
-                                        href="{{ asset('storage/' . $dokumen) }}"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="btn-detail"
-                                        title="Lihat dokumen">
-
-                                        <i class="bi bi-file-earmark-text"></i>
-                                        Lihat
-
-                                    </a>
-
-                                @else
-
-                                    -
-
-                                @endif
-
-                            </td>
-
-                            {{-- STATUS --}}
-                            <td>
-
-                                <span class="pengajuan-badge {{ $statusClass }}">
-                                    <span></span>
-                                    {{ ucfirst($status) }}
-                                </span>
-
-                            </td>
-
-                            {{-- AKSI --}}
-                            <td>
-
-                                <a
-                                    href="{{ url('/admin/pengajuan/' . $item->id) }}"
-                                    class="btn-detail"
-                                    title="Lihat detail">
-
-                                    <i class="bi bi-eye"></i>
-                                    Detail
-
-                                </a>
-
-                            </td>
-
-                        </tr>
-
-                    @empty
-
-                        <tr>
-                            <td colspan="10">
-
-                                <div class="pengajuan-empty">
-
-                                    <i class="bi bi-inbox"></i>
-
-                                    <h3>Belum ada pengajuan</h3>
-
-                                    <p>
-                                        Data pengajuan siswa akan muncul di sini.
-                                    </p>
-
-                                </div>
-
-                            </td>
-                        </tr>
-
-                    @endforelse
-
-                </tbody>
-
-            </table>
+            {{-- PAGINATION --}}
+            @if(isset($pengajuan) && method_exists($pengajuan, 'links'))
+                <div class="pengajuan-pagination">
+                    {{ $pengajuan->withQueryString()->links() }}
+                </div>
+            @endif
 
         </div>
 
-        {{-- PAGINATION --}}
-        @if(isset($pengajuan) && method_exists($pengajuan, 'links'))
-
-            <div class="pengajuan-pagination">
-                {{ $pengajuan->withQueryString()->links() }}
-            </div>
-
-        @endif
-
     </div>
-
-</div>
 @endsection

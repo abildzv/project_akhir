@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\StatusPengajuan;
 use App\Interfaces\PengajuanInterface;
 use App\Models\Pengajuan;
+use App\Models\PengaturanPkl;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;

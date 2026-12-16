@@ -51,21 +51,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const visible = matchesSearch && matchesStatus;
 
-            row.hidden = !visible;
+            // Tampilkan atau sembunyikan baris pengajuan
+            row.style.display = visible ? '' : 'none';
 
             if (visible) {
                 visibleCount++;
             }
         });
 
+        // Kondisi ketika belum ada pengajuan
         if (emptyRow) {
-            emptyRow.hidden = rows.length > 0;
+            emptyRow.style.display = rows.length > 0 ? 'none' : '';
         }
 
+        // Kondisi ketika hasil pencarian tidak ditemukan
         if (noResults) {
             noResults.hidden = !(rows.length > 0 && visibleCount === 0);
         }
 
+        // Jumlah pengajuan yang ditampilkan
         if (resultCount) {
             resultCount.textContent = `${visibleCount} pengajuan`;
         }
@@ -137,8 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Animasi masuk elemen ketika halaman dibuka.
-    // CSS tetap menyediakan animasi dasar jika IntersectionObserver tidak tersedia.
+    // ANIMASI MASUK ELEMEN
     const animatedElements = document.querySelectorAll('.reveal');
 
     if ('IntersectionObserver' in window) {
@@ -154,6 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
         animatedElements.forEach((element) => observer.observe(element));
     }
 
+    // TAMPILKAN DATA PENGAJUAN
     filterApplications();
 });
 const modalStatus = document.getElementById('modalStatus');
